@@ -1,43 +1,48 @@
 # Portfolio Project - Development Context & Changes Log
 
-## Homepage redesign (2026-11-19) - read this first
+## The redesign is live (2026-11-25) - read this first
 
-The homepage is being redesigned in its own worktree. Nothing in it is committed, deployed, or merged into the live homepage yet. Awwwards mode is **contest** (CLAUDE.md, changed 2026-10-28); the "standard" note further down is out of date.
+The redesign replaced the old site on jacquelineamoako.com on 2026-11-25. Awwwards mode is **contest** (CLAUDE.md); the "standard" note further down is out of date. The page-by-page record of the redesign, with every decision and her calls, is `redesign-context.md`. Everything from "Current State (2026-10-28)" down is the old site's history.
 
-### Where it lives
+### Where it lives and how it ships
 
-- Worktree `~/projects/portfolio-worktrees/directions`, branch `design/directions`. Its `node_modules` is a symlink to the main project's.
-- The page is `/directions/home` (`app/directions/home/page.tsx`), served by the worktree's dev server on port 4417. It is `noindex`.
-- The other routes in `app/directions/` (mosaic, layers, session) are the rejected first drafts, kept for reference. Their history is in the auto-memory file `redesign_history.md`.
-- The portfolio page and the case studies belong to a separate session working in the main checkout (branch `content/recruiter-ready`). Don't edit them from the worktree.
+- Worktree `~/projects/portfolio-worktrees/directions`, branch `design/directions`. `origin/main` matches it; the last deploy was `9bc3bd9`. The main checkout (`~/projects/portfolio`) is still on `content/recruiter-ready`, which was merged into the redesign and is now superseded; its local `main` tracks `origin/main`.
+- Dev server: `./node_modules/.bin/next dev -p 4417` in the worktree.
+- Production deploys when `main` is pushed (Vercel project `portfolio`, team zeradynamics, git-linked, production branch `main`). Push only when she says deploy. A fast-forward was used each time: `git push origin design/directions:main`.
+- A pushed branch gets a preview build. Previews are protected: check them with `vercel curl <url>`, not plain curl.
+- Commit only when she asks. Removing files needs her YES; copies go to `.trash-*` folders in the worktree (not committed).
 
-### The page, top to bottom
+### Routes
+
+- `/`: the homepage (`app/page.tsx`, `app/home.module.css`). It takes the root layout's title, description, canonical and JSON-LD.
+- `/portfolio`: the sentence filter and the 16 pieces. `/portfolio/[slug]`: the ten case studies in `lib/case-studies.ts`, each opening on a directed recording (steps and camera in `lib/directions/recordings.ts`).
+- `/about`, `/contact`, `/contact/success`, `/contact/error`.
+- 404 (`app/not-found.tsx`): a wall of her real emails with one square missing. A missing case study gets the same page, with the 404 title from the route's `generateMetadata`.
+- `/directions/home` redirects (308) to `/`. `/directions/mosaic`, `/layers` and `/session` are the rejected first drafts, kept for reference and `noindex`.
+
+### The homepage, top to bottom
 
 The homepage follows one sentence: "I build the software, run the journey behind it, and fix what breaks." Each phrase has its own section of proof.
 
-1. **Hero** (`SignatureScene.tsx`, arrival "fly"): her portrait drawn by 1,695 WebGL email tiles. Scrolling bursts them, and ink wipes to paper.
-2. **What I do** (`Skills.tsx`, `SkillsMotion.tsx`, `skills.module.css`):
-   - The sentence alone, centred and held in view with `position: sticky` (never a pin). Its three phrases fill grey to ink, one after another, as you scroll.
-   - Under it, the three roles as links ("01 Frontend development", "02 Lifecycle and growth marketing", "03 Technical support"), with the line "Hiring for one of these? Pick it, or keep scrolling."
-3. **Choosing a role** (`path.ts`). A role or a phrase:
-   - glides to its section;
-   - inks that phrase and marks the role `aria-current`;
-   - shows "· Your pick" on that section's kicker;
-   - is remembered for the visit (`sessionStorage` key `ja-path`).
+1. **Hero** (`SignatureScene.tsx`, arrival "fly"): her portrait drawn by 1,695 WebGL email tiles. Scrolling bursts them, and ink wipes to paper. Its three files (`public/directions/mosaic/cells.json`, `atlas.webp`, `bust.webp`) are preloaded by `app/page.tsx`, so they load with the scripts instead of after them.
+2. **What I do** (`Skills.tsx`): the sentence held in view with `position: sticky` (never a pin), its phrases filling grey to ink, and the three roles as links.
+3. **Choosing a role** (`path.ts`): glides to its section, marks it, and is remembered for the visit (`sessionStorage` key `ja-path`). "What do you need?" (`Ask.tsx`) and the contact subject pick it up.
+4. **Featured work** (`#work`, `Featured.tsx`): orellahub.com, gwenaddo.com and Vocyx as directed recordings.
+5. **Run the journey behind it** (`#run`, `Journey.tsx`): a journey firing for real in Orella.
+6. **Fix what breaks** (`#fix`, `Cases.tsx`): three real support investigations.
+7. **Behind it** (`Behind.tsx`), then **Ask** on ink, then the footer.
 
-   Two other places pick it up. "What do you need?" (`Ask.tsx`) lights that skill in its empty state, and "Say hello" (`Hello.tsx`) adds the role to the email subject.
-4. **Featured work** (`#work`, `Featured.tsx`, `FeaturedMotion.tsx`, `featured.module.css`): exactly three pieces, chosen by her: orellahub.com, gwenaddo.com and Vocyx. Everything else goes to the portfolio page.
-   - From 1024px up, with motion allowed, it is a stage: the three names in one line across the top (their size is calculated so they always fit), one screen under them, and the details below.
-   - Scrolling hands over from piece to piece: the name fills with ink, the screen wipes up, and the player and details cross-fade.
-   - Below 1024px, or with reduced motion, it is a plain list.
-   - The Gwen piece is recorded on her new site at gwen.zerahq.com but links to gwenaddo.com, which moves to the new site soon. That's her instruction.
-5. **Run the journey behind it** (`#run`, `Journey.tsx`): a 20-second recording of a journey firing for real in Orella, then the 17-journeys line and the six journeys in an index.
-6. **Fix what breaks** (`#fix`, `Cases.tsx`): three real support investigations as large titles. Each opens (native `<details>`) to what happened, the cause, the fix and what the client was told. The BLUETOWN line sits underneath.
-7. "What do you need?", Teaching, then the footer.
+### Systems a change can break
+
+- **Contact email:** `/api/contact` queues two emails (`lib/email-queue.ts`, templates in `lib/contact-email.ts`) and sends them through **Resend** from `hello@jacquelineamoako.com`. The domain is verified in Resend (DKIM, plus the `send.` subdomain records in Cloudflare); the root SPF and DMARC `p=reject` are unchanged. Vercel holds `RESEND_API_KEY` and `EMAIL_FROM`; the old Command Space `SMTP_*` settings were removed on 2026-11-25. The queue refuses to start without the key or with a sender off the domain, so `/api/contact/status` answering "healthy" proves both are set.
+- **CSP and Trusted Types** (`middleware.ts`, per-request nonce): `connect-src` allows `*.google-analytics.com` and `*.google.com` (GA4's documented hosts). The Trusted Types default policy lives in `lib/trusted-types.ts`, installed by the layout's inline script and by `instrumentation-client.ts`. The second copy matters: Next renders a bare error shell without the layout for a `notFound()` inside a page, and without it React's first `<script>` is blocked and the 404 crashes.
+- **Analytics:** GA4 through GTM only (never Vercel Analytics).
+- **Icons:** `public/favicon.ico` and `public/icons/*`, drawn square by square from `cells.json` (head and shoulders at every size). The layout links them with `?v=2`; bump it when they change.
+- **Caching:** the middleware gives images, `.ico` and `.json` a day's cache. `next.config.ts` keeps optimised images for a year (`minimumCacheTTL`): replacing an image at the same path needs `.next/cache/images` cleared locally (Vercel refreshes it when the content changes and you redeploy).
 
 ### Directed recordings
 
-`Directed.tsx` (markup), `direct.ts` (behaviour), `directed.module.css`, and `DirectedAuto.tsx` (plays a standalone recording while it is on screen).
+`Directed.tsx` (markup), `direct.ts` (behaviour), `directed.module.css`, and `DirectedAuto.tsx` (plays a standalone recording while it is on screen, from the page's load event). Used on the homepage and on every case-study cover; the steps for each recording live in `lib/directions/recordings.ts`. The still under the video is a sized `next/image` (not the `poster` attribute), and step marks closer than 24 px are hidden on narrow players.
 
 - Each recording has **cues**: `[seconds, caption, [x, y, zoom]]`. As each cue starts, the camera eases to that point, so the step shows at close to real size, and the caption names it.
 - Under the screen, a rail marks each step (click to play from it), with Pause/Play, the clock and the caption.
@@ -53,7 +58,7 @@ The homepage follows one sentence: "I build the software, run the journey behind
   - `gwen-new-demo`: gwen.zerahq.com, from the homepage to the application form with "Ama Mensah" typed in. Nothing is submitted.
   - `vocyx-call`: one real practice call, 101 s with the live part at 1.6×, then the debrief.
   - `journey-short`: the live journey with the page-refresh wait cut out.
-- **Kept for the portfolio page:** `finest-dietitian-demo`, `command-space-demo`, `journey-live` (the uncut journey), `onboard` and `winback` (journey-canvas pans).
+- **On the portfolio and case studies:** a `*-demo` recording for each of the ten case studies (all 1440x900), plus `journey-live`, `onboard`, `winback`, `gwen-ops`, `cold-recall`, `luriel` and `girlcode-teaching` (About).
 - **Recording rule (hers):** show the work being used, never a page scrolled down and back up.
 - **How they were made:**
   - puppeteer-core with a CDP screencast, scripts in the session scratchpad.
@@ -79,18 +84,23 @@ The homepage follows one sentence: "I build the software, run the journey behind
 
 ### Open
 
-- The audit flags 9 to 10 text sizes on the homepage against a winners' median of 7. Consolidate the scale.
-- The nav has no background, so content scrolls under it, site-wide. Offered as a fix, not yet answered.
-- The portfolio page redesign (she'll brief it), which will use the clips kept above.
-- Whether to replace the zoom-crop with a magnified inset over the full recording, if she still dislikes the cropping during steps.
-- Commit, merge into the live homepage and deploy: only when she asks.
+- A test on a real phone (every phone check so far was emulated).
+- Confirm one live contact submission end to end through Resend (not yet checked in a browser: the machine's network was too slow on launch night).
+- Homepage: the audit counts 9 to 10 text sizes against a winners' median of 7, and its only accessibility flag is a contrast reading on the "jam" word in Cases, taken mid-animation.
+- Image-led pages score about 3.8 s simulated LCP (the measured paint is about 0.1 s; the simulation counts the shared JavaScript and GTM). Loading GTM after the page would close most of the gap but miss quick bounces in analytics: her call.
 
 ### Gotchas
 
 - macOS treats `Directed.tsx` and `directed.ts` as the same file, which broke imports. That's why the behaviour module is `direct.ts`.
-- The page's CSP blocks injected scripts, so the Awwwards audit runs through puppeteer with `setBypassCSP(true)`.
-- Waiting for `networkidle` times out on this page while videos stream. Wait for `load`.
-- `.root a { color: inherit }` in `home.module.css` outranks a single class. Gradient-filled link text needs two classes (e.g. `.name .nameLink`).
+- The production CSP blocks injected scripts. Run the Awwwards audit by serving the script through Playwright's `page.route` and evaluating it, or with `setBypassCSP(true)`.
+- Waiting for `networkidle` times out on pages with recordings. Wait for `load`.
+- `a { color: inherit }` in the theme outranks a single class. Link colours need two classes (e.g. `.rows .way`).
+- Running `next build` in the worktree while the dev server runs overwrites its `.next` and leaves the dev server serving unstyled pages. Stop it, build, and restart it.
+- The dev server's AVIF encoder can hang on an image (seen at 384 px). Production serves the same images fine; restart the dev server.
+- Lighthouse won't score a page that answers 404 (`ERRORED_DOCUMENT_REQUEST`); use the audit script.
+- Lighthouse numbers on this Mac swing with swap and network (the same page measured 1.5 s and 3.7 s). Compare medians of several runs.
+- The nav marks the ground under it with `data-under`, never `data-tone`: the theme gives anything with `data-tone="ink"` an ink background.
+- Title line masks (`LINE_MASK` in `shared/Lines.tsx`) reach a little below the line so g, p and y aren't clipped.
 
 ---
 
