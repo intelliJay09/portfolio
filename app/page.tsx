@@ -41,7 +41,7 @@ export default function Home() {
                 <span className={s.line}><span data-rise="">Jacqueline</span></span>{' '}
                 <span className={s.line}><span data-rise="">Amoako</span></span>
               </h1>
-              <p className={s.role} data-fade="">I’m a frontend developer, lifecycle marketer and technical support specialist in Accra.</p>
+              <p className={s.role} data-fade="">I’m a frontend developer, lifecycle marketer and technical customer support specialist in Accra.</p>
               <p className={s.caption} data-fade="">Each of the <span data-count="">1,695</span> squares is an email my system sent for one client. None went out by hand.</p>
             </div>
           </div>

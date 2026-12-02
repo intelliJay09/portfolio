@@ -45,7 +45,7 @@ export const CASES: { title: [before: string, word: string, kind: Break]; rows: 
 export default function Cases() {
   return (
     <section id="fix" className={s.root} aria-labelledby="fix-title">
-      <Chapter className={s.chapter} n="03" title="Fix what breaks" titleId="fix-title" role="Technical support" pickFor={3} />
+      <Chapter className={s.chapter} n="03" title="Fix what breaks" titleId="fix-title" role="Technical customer support" pickFor={3} />
       <p className={s.bridge}>Automations run on their own until something breaks. Here are three times it did, and what I did about it.</p>
       <ol className={s.list}>
         {CASES.map((c, i) => (

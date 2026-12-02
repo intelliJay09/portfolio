@@ -37,7 +37,7 @@ type Intent = {
 }
 
 // The three kinds of work; 'Layer' is kept as the type name for the matcher's internals
-export const LAYER_NAMES: Record<Layer, string> = { 1: 'Frontend development', 2: 'Lifecycle and growth marketing', 3: 'Technical support' }
+export const LAYER_NAMES: Record<Layer, string> = { 1: 'Frontend development', 2: 'Lifecycle and growth marketing', 3: 'Technical customer support' }
 
 const GWEN = '/portfolio/gwen-addo'
 

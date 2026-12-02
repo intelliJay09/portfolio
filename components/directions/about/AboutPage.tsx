@@ -1,5 +1,5 @@
 // About, on the redesign's ground. Recruiters for each of her three job tracks read it (frontend,
-// lifecycle marketing, customer success and support), so each track gets the same space and the
+// lifecycle marketing, technical customer support), so each track gets the same space and the
 // same kind of proof, near the top (her call, 2026-12-02). Each block answers what that recruiter
 // checks first: the scope of the work in their words, numbers, the tools they filter on, and a link
 // to proof. Every number has a record behind it: the live sites, the build records, her confirmed
@@ -61,7 +61,7 @@ const TRACKS: { lane: Layer; name: string; line: string; proof: [string, string]
   },
   {
     lane: 3,
-    name: 'Customer success and support',
+    name: 'Technical customer support',
     line: 'I solve customers’ technical problems, onboard new customers and manage their accounts. At Zera, I’m the one every client comes to when something breaks.',
     proof: [
       ['90%', 'customer satisfaction across my accounts for 14 months, as Customer Success Manager at BLUETOWN'],
