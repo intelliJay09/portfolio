@@ -16,7 +16,7 @@ export const SITE = {
   // The plain sentence a recruiter should be able to repeat after five seconds
   tagline: 'I build websites and automate customer journeys.',
   description:
-    'Lifecycle marketing, technical support and frontend development from Accra. I build the sites and the email and WhatsApp automation that bring customers in and keep them coming back.',
+    'I work in lifecycle marketing, technical support and frontend development, from Accra. I build websites and the email and WhatsApp automation that bring customers in and keep them coming back.',
   email: 'hello@jacquelineamoako.com',
   location: { city: 'Accra', country: 'Ghana' },
   ogImage: {
@@ -76,11 +76,11 @@ export const PAGES = {
   portfolio: {
     title: 'Portfolio',
     description:
-      'Websites, apps and CRMs I’ve built, the customer journeys I’ve automated for clients, and the times I fixed what broke.',
+      'See the websites, apps and CRMs I’ve built, the customer journeys I’ve automated for clients, and the times I fixed what broke.',
   },
   contact: {
     title: 'Contact',
     description:
-      'Get in touch about lifecycle marketing, email and WhatsApp automation, or a website build.',
+      'Get in touch about a role in lifecycle marketing, technical support or frontend development, or about a project.',
   },
 } as const

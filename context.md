@@ -67,6 +67,15 @@ The homepage follows one sentence: "I build the software, run the journey behind
 - Every number has a record: her CVs and work history in the knowledge base (`work-history.md`), the live sites, and four results she approved for this page in her job-search session (GHS 67,400, 1,695 emails, GHS 9,350, GHS 2,500). The 60% organic traffic and the top 3 ranking are Command Space results on her word. Never use 240%, 35%, "9 of 114" or a number 1 ranking.
 - The tools lines open with "Tools include", so no list reads as all she uses. Lifecycle names Orella with Resend and the WhatsApp Cloud API, as Orella's code sends them. Manychat stays off at her request.
 - The work history runs newest first, by start date, like LinkedIn. The timeline's cursor steps back to where each role began, rows above the one being read are ink, rows below are faint, and the lit bar draws on top (Zera and Command Space share the Build lane from November 2025). "See my work history" glides there in `AboutMotion.tsx`.
+- Zera is her employer on the site: write plain "clients", never "my clients" or "Zera's clients" (her call, 2026-12-02).
+
+### Humanizer pass on every page (2026-12-02)
+
+- She asked for the humanizer on all pages after the About copy passed the checker script but still didn't sound human. The script only catches banned words, so every line on the 20 public pages, plus the typed-question answers in `triage.ts`, was read aloud against the skill's five checks. Only lines that failed were rewritten.
+- What changed: card and case study lines in the banned "Noun, past-participle." shape ("A leadership coach's website, built in Next.js.") or with no verb became sentences. Sentences opening on "They" were reworded. The Gwen Addo Case 02 story lost its "would have" results. "showcase" is gone. Search descriptions became full sentences, and the contact one now names all three tracks.
+- Case study testimonials with no role no longer print a trailing comma (`CaseStudyPage.tsx`). His name is "Dr Emmanuel Kotia" everywhere a visitor sees it. `content.json` keeps "Dr." because it only feeds the GA4 event label.
+- Left as they are on purpose: client quotes (their own words), Google's reCAPTCHA notice, "Payload CMS", and "link" where it names a thing visitors see (payment link, Google Meet link).
+- How to check copy: save each page's HTML from the dev server, split it into one line per block of text, and run `humanize_check.py`, `sx1_check.py` and `fact_diff.py` on the before and after text. The checker joins label lines with no full stop into one long sentence, so its reading grades and long-sentence warnings on case studies are noise.
 
 ### Recordings (`public/directions/rec/`)
 
