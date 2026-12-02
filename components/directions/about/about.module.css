@@ -15,7 +15,9 @@
 }
 .title {
   composes: voice from '../home/type.module.css';
-  margin: 4vh 0 0; font-size: clamp(44px, 6.2vw, 112px); line-height: 0.98; letter-spacing: -0.035em;
+  /* Sized so the widest line, "problems so they stay." (9.22em), stays on one row: the column is
+     about 49.6vw wide on a laptop, and 9.22 x 5.1vw is 47vw */
+  margin: 4vh 0 0; font-size: clamp(38px, 5.1vw, 104px); line-height: 0.98; letter-spacing: -0.035em;
 }
 .bio { margin: 7vh 0 0; max-width: 40ch; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.5; }
 .reach { display: flex; flex-wrap: wrap; gap: 8px 36px; margin: 5vh 0 0; }
@@ -37,7 +39,34 @@
   margin: 0; max-width: 22ch; font-size: clamp(32px, 4.2vw, 68px); line-height: 1.04;
 }
 
-/* ================= Where the three came from =================
+/* ================= What she does: three tracks, the same size and the same parts =================
+   Three columns on a laptop, one under the other below that. Each value is set large in the
+   statement voice so the proof is what the eye lands on, the same weight in every track. */
+/* Each block shares the grid's eight rows (lane, name, line, three proofs, tools, link), so a name
+   that wraps in one track moves the same row in all three and the numbers stay level */
+.tracks {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 4vw; row-gap: 0;
+  margin: 0; padding: 0; list-style: none;
+}
+.trackCard {
+  display: grid; grid-row: span 8; grid-template-rows: subgrid; row-gap: 18px; align-content: start;
+  padding-top: 22px; box-shadow: inset 0 1px 0 var(--line);
+}
+.trackLane { composes: label from '../home/type.module.css'; margin: 0; color: var(--signal-text); }
+.trackName { composes: voice from '../home/type.module.css'; margin: 0; font-size: clamp(24px, 2.2vw, 34px); }
+.trackLine { margin: 0; color: var(--ink-2); }
+.proof { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 20px; margin: 10px 0 0; padding: 0; list-style: none; }
+.proof li { display: grid; gap: 4px; align-content: start; color: var(--ink-2); font-size: 15px; line-height: 1.45; }
+.proofValue {
+  composes: voice from '../home/type.module.css';
+  font-size: clamp(30px, 2.8vw, 44px); line-height: 1; color: var(--ink);
+}
+.tools { margin: 0; padding-top: 18px; font-family: var(--h-mono); font-size: 12px; letter-spacing: 0.04em; line-height: 1.6; color: var(--ink-3); }
+.trackCard .u { align-self: flex-start; }
+/* The work history heading, where "See my work history" lands, clear of the fixed nav */
+.page :global(#about-career) { scroll-margin-top: 96px; }
+
+/* ================= Work history =================
    Desktop: the list on the left scrolls past the lanes, which stay in the middle of the screen
    on the right (sticky, never pinned). Phone and still: the lanes drawn complete above the list. */
 .career { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 6vw; align-items: start; }
@@ -68,7 +97,9 @@
    The cursor stands where it ended, the role's name under the axis. */
 .career[data-live] .bar { background: var(--ink-4); opacity: 0.6; }
 .career[data-live] .bar[data-past] { background: var(--ink); opacity: 1; }
-.career[data-live] .bar[data-on] { background: var(--signal); opacity: 1; }
+/* The role being read draws over any role sharing its months in a lane (Zera and Command Space
+   both build from November 2025) */
+.career[data-live] .bar[data-on] { z-index: 1; background: var(--signal); opacity: 1; }
 .career[data-live] .cursor {
   display: block; position: absolute; bottom: 40px; left: var(--at); width: 1.5px; height: calc(3 * 64px + 8px);
   background: var(--signal); transform: translateX(-1px); transition: left 0.7s var(--ease);
@@ -143,12 +174,15 @@
   .career { grid-template-columns: minmax(0, 1fr); gap: 4vh; }
   .chartWrap, .roles { grid-column: 1; grid-row: auto; }
   .chart { position: static; }
+  .tracks { grid-template-columns: minmax(0, 1fr); row-gap: 9vh; }
+  .trackCard { grid-row: auto; grid-template-rows: none; }
+  .proof { grid-row: auto; grid-template-rows: none; }
 }
 
 /* ================= Phone ================= */
 @media (max-width: 760px) {
   .open { grid-template-columns: minmax(0, 1fr); gap: 7vh; padding: calc(76px + 8vh) var(--gut) 0; }
-  .title { font-size: clamp(38px, 11vw, 56px); }
+  .title { font-size: clamp(28px, 9.6vw, 52px); }
   .bio { margin-top: 5vh; }
   .section { padding-top: 14vh; }
   .chapter { margin-bottom: 6vh; }
@@ -165,6 +199,7 @@
   .page .d4jTall { width: 72%; }
   .gc { grid-template-columns: minmax(0, 1fr); gap: 5vh; margin-top: 12vh; }
   .howSection { grid-template-columns: minmax(0, 1fr); gap: 6vh; }
+  .proofValue { font-size: clamp(28px, 8vw, 36px); }
   .how { grid-template-columns: minmax(0, 1fr); gap: 5vh; }
   .next { padding: 16vh var(--gut) 12vh; }
   /* "Portfolio →" is 8.6em wide in Archivo's 125% caps (measured): it fills the line, never past it */
