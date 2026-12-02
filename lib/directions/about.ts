@@ -21,12 +21,12 @@ export type Role = {
 export const ROLES: Role[] = [
   {
     org: 'Zera', title: 'Lifecycle Marketing and CRM Automation Lead', kind: 'Full-time', from: [2025, 11], lanes: [1, 2, 3],
-    line: 'I build the system each client’s business runs on, run the customer lifecycle on top of it, and I’m the technical contact for every client.',
+    line: 'I build clients’ websites and tools, run their customer lifecycle, and fix whatever technical problem comes up.',
   },
   { org: 'Day&Night Support', title: 'Payment Recovery Agent', kind: 'Contract', from: [2025, 1], to: [2025, 4], lanes: [2] },
   {
     org: 'Command Space', title: 'Frontend Developer', kind: 'Part-time', from: [2024, 7], lanes: [1],
-    line: 'I build websites for a digital marketing agency and its clients, on an eight-person engineering team. My technical SEO fixes grew organic search traffic 60% and took a client site into Google’s top 3.',
+    line: 'I build websites for this digital marketing agency and its clients, on an eight-person engineering team. My technical SEO fixes grew visitors from Google search by 60%, and took one client site into Google’s top 3.',
   },
   { org: 'Buwelo Ghana', title: 'Telesales Representative', from: [2024, 1], to: [2024, 6], lanes: [2] },
   {
@@ -35,19 +35,19 @@ export const ROLES: Role[] = [
   },
   {
     org: 'BLUETOWN', title: 'Customer Success Manager', from: [2020, 11], to: [2022, 1], lanes: [2],
-    line: 'I managed each customer from first contact to signed deal, and kept 500+ customer records accurate in Microsoft Dynamics. Customer satisfaction stayed at 90%.',
+    line: 'I looked after each customer from first contact to signed deal, and kept more than 500 customer records accurate in Microsoft Dynamics. Customer satisfaction stayed at 90%.',
   },
   {
     org: 'miLife Insurance', title: 'Customer Service Specialist', from: [2019, 10], to: [2020, 10], lanes: [3],
-    line: 'I handled claims, questions and withdrawals at 98% accuracy. Early policy reviews with customers cut cancellations 15%.',
+    line: 'I handled claims, questions and withdrawals at 98% accuracy. I also reached out to customers early to review their policies, and cancellations fell 15%.',
   },
   {
     org: 'DerkOnline', title: 'Frontend Developer', kind: 'Freelance', from: [2019, 4], to: [2024, 9], lanes: [1],
-    line: 'I built more than 25 websites for clients, as their one contact from the design to the launch and after.',
+    line: 'I built more than 25 websites as a freelancer. Each client dealt only with me, through design, launch and upkeep.',
   },
   {
     org: 'WopeDigital', title: 'Technical Customer Support Specialist', kind: 'Internship', from: [2019, 1], to: [2019, 3], lanes: [3],
-    line: 'I found frontend and UX problems for web development clients, and wrote them up as clear briefs for the developers.',
+    line: 'I found frontend and UX problems on clients’ websites, and wrote clear briefs so the developers could fix them.',
   },
 ]
 

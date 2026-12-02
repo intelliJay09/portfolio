@@ -71,7 +71,7 @@ export const PAGES = {
   about: {
     title: 'About',
     description:
-      'Lifecycle marketing, customer success and frontend development, from Accra. I run the customer lifecycle by email and WhatsApp, solve customers’ problems, and build websites in React and Next.js.',
+      'I work in lifecycle marketing, customer success and frontend development, from Accra. I run customer journeys by email and WhatsApp, solve customers’ problems, and build websites in React and Next.js.',
   },
   portfolio: {
     title: 'Portfolio',
