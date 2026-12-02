@@ -74,7 +74,7 @@ const TRACKS: { lane: Layer; name: string; line: string; proof: [string, string]
   },
 ]
 
-// One for each track, in the same order
+// Build, run, support, then fix what breaks: every track has at least one
 const PRINCIPLES = [
   {
     title: 'I take a site from design to launch',
@@ -137,13 +137,14 @@ export default function AboutPage() {
           <p className={s.chapterPart}><span className={s.chapterN}>01</span>What I do</p>
           <h2 id="about-what" className={s.statement}>Three kinds of work, and the proof for each.</h2>
         </header>
-        <ul className={s.tracks}>
+        {/* role="list" keeps list meaning in Safari, which drops it from lists without bullets */}
+        <ul className={s.tracks} role="list">
           {TRACKS.map((t) => (
             <li key={t.name} className={s.trackCard}>
               <p className={s.trackLane}>{LENS_WORDS[t.lane]}</p>
               <h3 className={s.trackName}>{t.name}</h3>
               <p className={s.trackLine}>{t.line}</p>
-              <ul className={s.proof}>
+              <ul className={s.proof} role="list">
                 {t.proof.map(([value, label]) => (
                   <li key={label}><span className={s.proofValue}>{value}</span>{label}</li>
                 ))}
@@ -161,7 +162,7 @@ export default function AboutPage() {
       <section className={s.section} aria-labelledby="about-career">
         <header className={s.chapter}>
           <p className={s.chapterPart}><span className={s.chapterN}>02</span>Work history</p>
-          <h2 id="about-career" className={s.statement}>Nine roles since 2019, newest first.</h2>
+          <h2 id="about-career" className={s.statement} tabIndex={-1}>Nine roles since 2019, newest first.</h2>
         </header>
 
         <div className={s.career} data-career="">

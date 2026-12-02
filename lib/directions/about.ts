@@ -1,7 +1,8 @@
 // The About page's career, from the canonical work history (re-locked 2026-11-24, the same nine
 // roles LinkedIn lists). Each role sits in the lane of the work it grew: Build (the web), Run (keeping
 // and selling to customers, now the whole journey) and Fix (support: answering what went wrong).
-// Zera sits in two lanes, because running a client's journey includes fixing what breaks in it.
+// Zera sits in all three: she builds each client's system, runs the customer lifecycle on top of it,
+// and is the technical contact who fixes what breaks.
 // Dates are months; a role with no end is current. Newest first, by start date, the same order as
 // LinkedIn and her CVs, so a recruiter reads her current work before anything else (her call, 2026-12-02).
 
