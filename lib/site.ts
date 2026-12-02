@@ -12,18 +12,18 @@ export const SITE = {
   // All three disciplines in about 60 characters, for page titles and share cards that cut off
   headline: 'Lifecycle Marketing, Support & Frontend',
   // The three things she is hired for, in the order the hero shows them
-  disciplines: ['Lifecycle & Growth Marketing', 'Technical Support', 'Frontend Development'],
+  disciplines: ['Lifecycle & Growth Marketing', 'Technical Customer Support', 'Frontend Development'],
   // The plain sentence a recruiter should be able to repeat after five seconds
   tagline: 'I build websites and automate customer journeys.',
   description:
-    'I work in lifecycle marketing, technical support and frontend development, from Accra. I build websites and the email and WhatsApp automation that bring customers in and keep them coming back.',
+    'I work in lifecycle marketing, technical customer support and frontend development, from Accra. I build websites and the email and WhatsApp automation that bring customers in and keep them coming back.',
   email: 'hello@jacquelineamoako.com',
   location: { city: 'Accra', country: 'Ghana' },
   ogImage: {
     url: 'https://jacquelineamoako.com/images/jacqueline-amoako-og-image.png',
     width: 3000,
     height: 1575,
-    alt: 'Jacqueline Amoako, lifecycle marketing, technical support and frontend development',
+    alt: 'Jacqueline Amoako, lifecycle marketing, technical customer support and frontend development',
   },
   sameAs: [
     'https://linkedin.com/in/jacqueline-frempomah-amoako',
@@ -71,7 +71,7 @@ export const PAGES = {
   about: {
     title: 'About',
     description:
-      'I work in lifecycle marketing, customer success and frontend development, from Accra. I run customer journeys by email and WhatsApp, solve customers’ problems, and build websites in React and Next.js.',
+      'I work in lifecycle marketing, technical customer support and frontend development, from Accra. I run customer journeys by email and WhatsApp, solve customers’ problems, and build websites in React and Next.js.',
   },
   portfolio: {
     title: 'Portfolio',
@@ -81,6 +81,6 @@ export const PAGES = {
   contact: {
     title: 'Contact',
     description:
-      'Get in touch about lifecycle marketing, technical support or frontend development work.',
+      'Get in touch about lifecycle marketing, technical customer support or frontend development work.',
   },
 } as const

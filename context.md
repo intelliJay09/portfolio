@@ -61,7 +61,7 @@ The homepage follows one sentence: "I build the software, run the journey behind
 
 ### About page rebuilt for recruiters on all three tracks (2026-12-02)
 
-- She applies for jobs on three tracks with equal weight: frontend, lifecycle marketing, and customer success and support. Recruiters from each read About, so every headline, bio and summary names all three, and no track leads alone.
+- She applies for jobs on three tracks with equal weight: frontend, lifecycle marketing, and technical customer support. That is the third track's one name everywhere on the site (her call, 2026-12-02). Only her real job titles and the short page title ("Support") differ. Recruiters from each read About, so every headline, bio and summary names all three, and no track leads alone.
 - The headline names the scope of each: "I build websites, run the customer lifecycle and solve customers' problems so they stay." The bio matches her Zera title (Lifecycle Marketing and CRM Automation Lead), then says she also builds the systems and is the technical contact.
 - "01 What I do" (`TRACKS` in `AboutPage.tsx`): three blocks, one per track, each with the same eight rows (lane, name, line, three numbers, tools, link). On wide screens the rows sit on a shared subgrid, so the numbers stay level when one name wraps. The live site count is computed from the case studies with a `liveUrl`.
 - Every number has a record: her CVs and work history in the knowledge base (`work-history.md`), the live sites, and four results she approved for this page in her job-search session (GHS 67,400, 1,695 emails, GHS 9,350, GHS 2,500). The 60% organic traffic and the top 3 ranking are Command Space results on her word. Never use 240%, 35%, "9 of 114" or a number 1 ranking.
@@ -110,6 +110,9 @@ The homepage follows one sentence: "I build the software, run the journey behind
 
 ### Open
 
+- Pull request 3 is where work stopped (2026-12-02). Branch `content/about-sx1`, worktree `~/projects/portfolio-worktrees/about-sx1`, on GitHub. It holds the About rebuild, the humanizer pass on every page, and one name for the third track. It is not merged, so the live About page is still the old one. Next: her yes, then squash merge, which deploys.
+- Her one decision left on pull request 3: whether to trim the portfolio page's first screen (82 words, 81 on the live site).
+- The main checkout (`~/projects/portfolio`, branch `content/recruiter-ready`) has one uncommitted edit: four new results headlines in `content.json`. Pull request 3 puts the same four results on About, so that edit isn't needed for the live site. Backup: `.backup-headlines-1796206777`.
 - A test on a real phone (every phone check so far was emulated).
 - Confirm one live contact submission end to end through Resend (not yet checked in a browser: the machine's network was too slow on launch night).
 - Homepage: the audit counts 9 to 10 text sizes against a winners' median of 7, and its only accessibility flag is a contrast reading on the "jam" word in Cases, taken mid-animation.
