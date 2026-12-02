@@ -17,7 +17,7 @@ export type Role = {
 }
 
 export const ROLES: Role[] = [
-  { org: 'WopeDigital', title: 'Customer Support Specialist', kind: 'Internship', from: [2019, 1], to: [2019, 3], lanes: [3] },
+  { org: 'WopeDigital', title: 'Technical Customer Support Specialist', kind: 'Internship', from: [2019, 1], to: [2019, 3], lanes: [3] },
   {
     org: 'DerkOnline', title: 'Frontend Developer', kind: 'Freelance', from: [2019, 4], to: [2024, 9], lanes: [1],
     line: 'More than 25 websites for clients, as a freelancer.',
