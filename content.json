@@ -58,6 +58,31 @@
         "category": "Websites"
       },
       {
+        "slug": "heritage-100",
+        "caseStudy": true,
+        "title": "Heritage 100",
+        "short_description": "Sales website for a 10-storey residential development in Labone, Accra, with every brochure and viewing request sent to HubSpot",
+        "category": "Websites",
+        "strategicCategory": "Luxury Residential Development",
+        "strategicFilter": "Premium Lead Generation",
+        "stack": [
+          "Next.js",
+          "HubSpot"
+        ]
+      },
+      {
+        "slug": "symphony-residences",
+        "caseStudy": true,
+        "title": "Symphony Residences",
+        "short_description": "Website for a luxury residential development in Kanda, Accra, built to get buyers to download the brochure",
+        "category": "Websites",
+        "strategicCategory": "Luxury Residential Development",
+        "strategicFilter": "Premium Lead Generation",
+        "stack": [
+          "Next.js"
+        ]
+      },
+      {
         "slug": "emmanuel-kotia",
         "caseStudy": true,
         "title": "Dr. Emmanuel Kotia",
@@ -106,6 +131,19 @@
         "strategicCategory": "Real Estate Development",
         "strategicFilter": "Premium Lead Generation",
         "stack": ["WordPress"]
+      },
+      {
+        "slug": "ana-arkutu-consult",
+        "caseStudy": true,
+        "title": "Ana Arkutu Consult",
+        "short_description": "Property platform for a real estate advisor, with listings, a blog and consultation booking",
+        "category": "Websites",
+        "strategicCategory": "Real Estate Advisory",
+        "strategicFilter": "Premium Lead Generation",
+        "stack": [
+          "Next.js",
+          "MySQL"
+        ]
       },
       {
         "slug": "command-space",
