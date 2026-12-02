@@ -56,10 +56,11 @@
 .trackName { composes: voice from '../home/type.module.css'; margin: 0; font-size: clamp(24px, 2.2vw, 34px); }
 .trackLine { margin: 0; color: var(--ink-2); }
 .proof { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 20px; margin: 10px 0 0; padding: 0; list-style: none; }
-.proof li { display: grid; gap: 4px; align-content: start; color: var(--ink-2); font-size: 15px; line-height: 1.45; }
+/* The value is its own block line, so copied text and screen readers keep it apart from its label */
+.proof li { color: var(--ink-2); font-size: 15px; line-height: 1.45; }
 .proofValue {
   composes: voice from '../home/type.module.css';
-  font-size: clamp(30px, 2.8vw, 44px); line-height: 1; color: var(--ink);
+  display: block; margin-bottom: 4px; font-size: clamp(30px, 2.8vw, 44px); line-height: 1; color: var(--ink);
 }
 .tools { margin: 0; padding-top: 18px; font-family: var(--h-mono); font-size: 12px; letter-spacing: 0.04em; line-height: 1.6; color: var(--ink-3); }
 .trackCard .u { align-self: flex-start; }
@@ -97,9 +98,10 @@
    The cursor stands where it ended, the role's name under the axis. */
 .career[data-live] .bar { background: var(--ink-4); opacity: 0.6; }
 .career[data-live] .bar[data-past] { background: var(--ink); opacity: 1; }
-/* The role being read draws over any role sharing its months in a lane (Zera and Command Space
-   both build from November 2025) */
-.career[data-live] .bar[data-on] { z-index: 1; background: var(--signal); opacity: 1; }
+/* Roles can share months in a lane (Zera's build work sits inside Command Space's), so bars stack
+   by state: the role being read on top, the roles already read under it, the rest at the back */
+.career[data-live] .bar[data-past] { z-index: 1; }
+.career[data-live] .bar[data-on] { z-index: 2; background: var(--signal); opacity: 1; }
 .career[data-live] .cursor {
   display: block; position: absolute; bottom: 40px; left: var(--at); width: 1.5px; height: calc(3 * 64px + 8px);
   background: var(--signal); transform: translateX(-1px); transition: left 0.7s var(--ease);

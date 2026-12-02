@@ -102,6 +102,8 @@ export default function AboutMotion() {
       e.preventDefault()
       const top = to.getBoundingClientRect().top + window.scrollY - parseFloat(getComputedStyle(to).scrollMarginTop || '0')
       window.scrollTo({ top, behavior: still ? 'auto' : 'smooth' })
+      // Keyboard and screen reader users carry on from the heading they were sent to
+      to.focus({ preventScroll: true })
       history.replaceState(null, '', (e.currentTarget as HTMLAnchorElement).hash)
     }
     jumps.forEach((a) => a.addEventListener('click', jump))
