@@ -74,7 +74,7 @@ const INTENTS: Intent[] = [
     words: ['abandoned', 'cart', 'carts', 'checkout', 'checkouts', 'basket'],
     heading: 'That’s a customer journey job.',
     answer:
-      'Someone who left at checkout already wanted to buy. I set up the reminders that bring them back to finish.',
+      'Someone who left at checkout was close to buying. I set up the reminders that bring them back to finish.',
   },
   {
     id: 'retention',

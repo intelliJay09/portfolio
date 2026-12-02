@@ -81,6 +81,6 @@ export const PAGES = {
   contact: {
     title: 'Contact',
     description:
-      'Get in touch about a role in lifecycle marketing, technical support or frontend development, or about a project.',
+      'Get in touch about lifecycle marketing, technical support or frontend development work.',
   },
 } as const
