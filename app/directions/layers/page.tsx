@@ -159,7 +159,7 @@ export default function LayersDirection() {
                     <dt>Links</dt>
                     <dd className={s.blockLinks}>
                       <Link href={`/portfolio/${w.slug}`}>Case study</Link>
-                      <a href={w.url} target="_blank" rel="noopener noreferrer">Live site<span aria-hidden="true"> ↗</span></a>
+                      {w.url && <a href={w.url} target="_blank" rel="noopener noreferrer">Live site<span aria-hidden="true"> ↗</span></a>}
                     </dd>
                   </div>
                 </dl>

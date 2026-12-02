@@ -354,6 +354,9 @@ const finestDietitian: CaseStudy = {
 // status, and Dr. Kotia's "CMS he manages himself". Captures are each live site's own homepage
 // (public/directions/work, 19 Nov 2026); each site's recording (public/directions/rec, 25 Nov 2026) shows it
 // in use, moving forward only. Years are from the previous case studies.
+// Heritage 100 and Symphony Residences are the exceptions: neither build is live (checked 2 Dec 2026),
+// so they carry no live link, and their pictures and recordings are of her build, run from its code.
+// Ana Arkutu Consult is a shared build: only her part is claimed (her 12 of its 55 commits).
 function siteStudy(o: {
   slug: string
   title: string
@@ -364,7 +367,8 @@ function siteStudy(o: {
   role?: string
   year: string
   stack: string
-  liveUrl: string
+  /** Left out when the build is no longer live */
+  liveUrl?: string
   capture: string
   heroAlt: string
   heading: string
@@ -424,6 +428,50 @@ const SITES: CaseStudy[] = [
       'A Work section and a client logo strip',
     ],
     quote: 3,
+  }),
+  siteStudy({
+    slug: 'heritage-100',
+    title: 'Heritage 100',
+    line: 'The sales website for Heritage 100, a 10-storey residential development in Labone, Accra.',
+    metaTitle: 'Heritage 100: the sales website for a development in Accra',
+    metaDescription:
+      'The Next.js sales website for Heritage 100 in Labone, Accra: a page for each residence, soft mortgages and rental income projections for investors, and brochure and contact forms that send every lead to HubSpot.',
+    client: 'Golden Coast Developers',
+    year: '2025',
+    stack: 'Next.js and HubSpot',
+    capture: 'heritage-100',
+    heroAlt: 'The Heritage 100 homepage: “An Afropolitan Community Rich in Culture and Luxury.”',
+    rec: { name: 'heritage-100-demo', width: 1440, height: 900, label: 'The Heritage 100 website in use: the residences, the One Bedroom Deluxe page and its floor plan, then the brochure form' },
+    heading: 'Every brochure request lands in HubSpot',
+    body: 'The site takes a buyer from the residences to the case for investing, then to a brochure or a call. The domain now runs a different page, so the pictures here are of my build, run from its code.',
+    built: [
+      'A page for each residence, with its floor plan and pictures of the interiors',
+      'An Invest page with soft mortgages and rental income projections',
+      'A Lifestyle page with a Google Map of what is nearby in Labone',
+      'Brochure and contact forms with spam protection, each sending the lead to HubSpot with the page it came from',
+    ],
+  }),
+  siteStudy({
+    slug: 'symphony-residences',
+    title: 'Symphony Residences',
+    line: 'The website for Symphony Residences, a luxury residential development in Kanda, Accra.',
+    metaTitle: 'Symphony Residences: the website for a development in Accra',
+    metaDescription:
+      'The Next.js website for Symphony Residences in Kanda, Accra: a page for each of its four residences, and brochure, viewing and reservation forms that give every enquiry a reference number.',
+    client: 'Symphony Residences',
+    year: '2025',
+    stack: 'Next.js',
+    capture: 'symphony',
+    heroAlt: 'The Symphony Residences homepage: “Luxury in Perfect Harmony.”',
+    rec: { name: 'symphony-demo', width: 1440, height: 900, label: 'The Symphony Residences website in use: the residences, The Opus page, then the brochure form' },
+    heading: 'Every page leads a buyer to the brochure',
+    body: 'The brief set one goal for the site: get buyers to download the brochure, so an advisor can follow up. The site is not live, so the pictures here are of my build, run from its code.',
+    built: [
+      'A page for each of the four residences, from The Overture to The Opus, with its floor plans and a pricing list by unit',
+      'Brochure, viewing, reservation and contact forms',
+      'A reference number on every enquiry, so the buyer and the advisor talk about the same request',
+      'Built for phones first, with large touch targets and a one-column brochure form',
+    ],
   }),
   siteStudy({
     slug: 'anabs',
@@ -539,6 +587,29 @@ const SITES: CaseStudy[] = [
       'A page for each of its three developments: Deiterra, Sapphire and The Madison',
       'A page for each apartment type, from studios to the penthouses',
       'The company’s story, its board and its management team',
+    ],
+  }),
+  siteStudy({
+    slug: 'ana-arkutu-consult',
+    title: 'Ana Arkutu Consult',
+    line: 'The website for Ana Arkutu Consult, a real estate advisor in Ghana.',
+    metaTitle: 'Ana Arkutu Consult: consultation booking for a real estate advisor',
+    metaDescription:
+      'Consultation booking and the phone layout for Ana Arkutu Consult, a real estate advisor in Ghana whose site has property listings, a blog and an admin dashboard.',
+    client: 'Ana Arkutu Consult',
+    role: 'I built the consultation booking and the phone layout',
+    year: '2025',
+    stack: 'Next.js and MySQL',
+    liveUrl: 'https://anaarkutu.com',
+    capture: 'ana-arkutu',
+    heroAlt: 'The Ana Arkutu Consult homepage: “Guiding you to ideal real estate investments.”',
+    rec: { name: 'ana-arkutu-demo', width: 1440, height: 900, label: 'The Ana Arkutu Consult website in use: from the homepage to booking a consultation' },
+    heading: 'Every consultation button opens the form ready to book',
+    body: 'The site lists properties, runs a blog and has its own admin dashboard. My part was how a visitor books a consultation, and how the site holds up on a phone.',
+    built: [
+      'A contact form with two modes: a general enquiry, or a consultation',
+      'Consultation booking by date, by a time from 9 AM to 5 PM, and in person, by video or by phone',
+      'Phone fixes: hero pictures that cut off the subject, and card headings that ran off the edge',
     ],
   }),
   siteStudy({

@@ -58,7 +58,7 @@ function site(slug: string, quote?: number, recording?: Media): Piece {
     },
     links: [
       { href: `/portfolio/${slug}`, label: 'Case study' },
-      { href: w.url, label: w.url.replace(/^https?:\/\/(www\.)?/, ''), external: true },
+      ...(w.url ? [{ href: w.url, label: w.url.replace(/^https?:\/\/(www\.)?/, ''), external: true }] : []),
     ],
     quote: quote ? testimonial(quote) : undefined,
   }
@@ -183,11 +183,14 @@ export const PIECES: Piece[] = [
     links: [],
   },
   site('command-space', 3, rec('command-space-demo', 1440, 900, 'The Command Space website in use: a goal typed into the homepage brief, then the ten services')),
+  site('heritage-100', undefined, rec('heritage-100-demo', 1440, 900, 'The Heritage 100 website in use: the residences, the One Bedroom Deluxe page and its floor plan, then the brochure form')),
+  site('symphony-residences', undefined, rec('symphony-demo', 1440, 900, 'The Symphony Residences website in use: the residences, The Opus page, then the brochure form')),
   site('anabs', 12, rec('anabs-demo', 1440, 900, 'The Anabs website in use: from the homepage into the two-bedroom residence, its floor plan and its pricing list')),
   site('eleven-eleven-ghana', 11, rec('eleven-eleven-demo', 1440, 900, 'The Eleven Eleven website in use: the homepage film, the unit types and prices, then the Units page')),
   site('girl-code-africa', undefined, rec('girlcode-demo', 1440, 900, 'The GirlCode Africa website in use: a parent starts the course registration form, then the donation options')),
   site('eden-heights', undefined, rec('eden-heights-demo', 1440, 900, 'The Eden Heights website in use: the virtual tour, the available units, then the two-bedroom price and floor plan')),
   site('landmark-homes', undefined, rec('landmark-homes-demo', 1440, 900, 'The Landmark Homes website in use: the homepage, its three developments, then the Deiterra page')),
+  site('ana-arkutu-consult', undefined, rec('ana-arkutu-demo', 1440, 900, 'The Ana Arkutu Consult website in use: from the homepage to booking a consultation')),
   site('kline-designs', undefined, rec('kline-demo', 1440, 900, 'The K_Line Designs website in use: the services, the four-step process, then the projects')),
   site('emmanuel-kotia', 6, rec('emma-kotia-demo', 1440, 900, 'Dr Emmanuel Kotia’s website in use: his education, publications, service in pictures, and news')),
 ]

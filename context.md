@@ -15,7 +15,7 @@ The redesign replaced the old site on jacquelineamoako.com on 2026-11-25. Awwwar
 ### Routes
 
 - `/`: the homepage (`app/page.tsx`, `app/home.module.css`). It takes the root layout's title, description, canonical and JSON-LD.
-- `/portfolio`: the sentence filter and the 16 pieces. `/portfolio/[slug]`: the ten case studies in `lib/case-studies.ts`, each opening on a directed recording (steps and camera in `lib/directions/recordings.ts`).
+- `/portfolio`: the sentence filter and the 19 pieces. `/portfolio/[slug]`: the 13 case studies in `lib/case-studies.ts`, each opening on a directed recording (steps and camera in `lib/directions/recordings.ts`).
 - `/about`, `/contact`, `/contact/success`, `/contact/error`.
 - 404 (`app/not-found.tsx`): a wall of her real emails with one square missing. A missing case study gets the same page, with the 404 title from the route's `generateMetadata`.
 - `/directions/home` redirects (308) to `/`. `/directions/mosaic`, `/layers` and `/session` are the rejected first drafts, kept for reference and `noindex`.
@@ -51,6 +51,14 @@ The homepage follows one sentence: "I build the software, run the journey behind
 - Visibility checks must watch the lens, not the video. The camera scales the video past the lens, and watching the video paused it mid-zoom (bug found and fixed).
 - Reduced motion or Save-Data: nothing plays on its own; Play and the step marks still work.
 
+### Three Command Space builds added (2026-12-02)
+
+- Heritage 100, Symphony Residences and Ana Arkutu Consult are site studies, placed after Command Space (the first two) and after Landmark Homes (Ana Arkutu). The code is in `lib/case-studies.ts`, `lib/directions/portfolio.ts`, `lib/directions/work.ts`, `content.json` and `lib/directions/recordings.ts`.
+- Heritage 100 and Symphony are not live: heritage100ghana.com now runs another agency's page, and symphonyresidences.com is parked. So `url` and `liveUrl` are optional, and neither study shows a Live site row or a web address to visit. Their pictures and recordings come from her build, run locally with `next dev` in `~/projects/cs/heritage-100` and `~/projects/cs/symphony`, with tracking scripts blocked. On Symphony, `next dev` (Next 16.3+) writes `AGENTS.md` and `CLAUDE.md` into the repo, so move them out after a run.
+- Ana Arkutu is a shared build (her 12 of 55 commits), so its role line names only her part: the consultation booking and the phone layout. Its recording is of the live site. The form was filled in but never sent, and analytics were blocked.
+- Deiterra was left out at her call: it has no live site.
+- Each recording was cut with `scripts/directions/cut-recording.py`, and its cues were checked by rendering each camera point.
+
 ### Recordings (`public/directions/rec/`)
 
 - **On the homepage:**
@@ -58,7 +66,7 @@ The homepage follows one sentence: "I build the software, run the journey behind
   - `gwen-new-demo`: gwen.zerahq.com, from the homepage to the application form with "Ama Mensah" typed in. Nothing is submitted.
   - `vocyx-call`: one real practice call, 101 s with the live part at 1.6×, then the debrief.
   - `journey-short`: the live journey with the page-refresh wait cut out.
-- **On the portfolio and case studies:** a `*-demo` recording for each of the ten case studies (all 1440x900), plus `journey-live`, `onboard`, `winback`, `gwen-ops`, `cold-recall`, `luriel` and `girlcode-teaching` (About).
+- **On the portfolio and case studies:** a `*-demo` recording for each of the 13 case studies (all 1440x900), plus `journey-live`, `onboard`, `winback`, `gwen-ops`, `cold-recall`, `luriel` and `girlcode-teaching` (About).
 - **Recording rule (hers):** show the work being used, never a page scrolled down and back up.
 - **How they were made:**
   - puppeteer-core with a CDP screencast, scripts in the session scratchpad.

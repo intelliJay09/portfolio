@@ -49,6 +49,41 @@ export const DIRECTED: Record<string, DirectedRec> = {
       [11, 'Ten services, each with its own page', WIDE],
     ],
   },
+  // Heritage 100 and Symphony are recorded on her build, run from its code, since neither is live (2 Dec 2026)
+  'heritage-100-demo': {
+    duration: 26.8,
+    cues: [
+      [0, 'Opens on the homepage', WIDE],
+      [5, 'Three residences, each with its size and starting price', [0.5, 0.55, 1.15]],
+      [8.3, 'Opens the One Bedroom Deluxe page', [0.5, 0.45, 1.3]],
+      [11.5, 'Its floor plan', [0.5, 0.6, 1.4]],
+      [17.5, 'Pictures of the interiors', WIDE],
+      [20.5, 'Opens the brochure form', [0.5, 0.5, 1.3]],
+      [22, 'Fills in a name and an email, ready to go to HubSpot', [0.5, 0.42, 1.7]],
+    ],
+  },
+  'symphony-demo': {
+    duration: 30.6,
+    cues: [
+      [0, 'Opens on the homepage', WIDE],
+      [6.7, 'Scrolls to the residences', [0.5, 0.5, 1.15]],
+      [10, 'Opens The Opus: 390 sqm, three bedrooms, two available', [0.5, 0.75, 1.5]],
+      [15, 'Two layouts, each with its floor plan', [0.6, 0.55, 1.2]],
+      [20.3, 'The pricing list, unit by unit, with a Reserve button on each', [0.5, 0.55, 1.2]],
+      [23.5, 'Opens the brochure form', [0.5, 0.5, 1.3]],
+      [26.5, 'Fills in a name and an email', [0.5, 0.45, 1.8]],
+    ],
+  },
+  'ana-arkutu-demo': {
+    duration: 21.2,
+    cues: [
+      [0, 'Opens on the homepage', WIDE],
+      [5.5, 'Her featured properties', [0.5, 0.45, 1.15]],
+      [10.5, 'Talk property with Ana, and a link to book a consultation', [0.6, 0.3, 1.5]],
+      [13.4, 'The form opens with Book a consultation already chosen', [0.75, 0.52, 1.5]],
+      [15.5, 'Picks a date, a time and a video call', [0.75, 0.52, 1.7]],
+    ],
+  },
   'anabs-demo': {
     duration: 20.2,
     cues: [
