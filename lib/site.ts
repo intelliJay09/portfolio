@@ -54,6 +54,7 @@ export const SITE = {
     'CRM automation',
     'Customer retention',
     'Win-back campaigns',
+    'Technical customer support',
     'Customer success',
     'Frontend development',
     'React',
