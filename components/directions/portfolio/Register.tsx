@@ -25,7 +25,7 @@ export default function Register() {
     <section className={s.root} data-register="" aria-labelledby="portfolio-title">
       <header className={s.intro}>
         <h1 id="portfolio-title" className={s.kicker}>Portfolio</h1>
-        <p className={s.sentence} role="group" aria-label="Show only the work for one part of the sentence">
+        <p className={s.sentence} role="group" aria-label="Filter the work: build, run or fix">
           {PHRASES.map(([n, p]) => (
             <span key={n}>
               <button type="button" className={s.phrase} data-pick={n} aria-pressed="false">{p}</button>{' '}

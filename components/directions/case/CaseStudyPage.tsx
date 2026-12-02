@@ -140,7 +140,7 @@ export default function CaseStudyPage({ study }: { study: CaseStudy }) {
       {/* ---------- Fix: what was found, and what broke ---------- */}
       {(study.finding || study.incidents) && (
         <section className={s.section} aria-labelledby="cs-fix">
-          <Chapter n={num()} part="Fix · what was found" title={study.finding?.heading ?? 'Three times it broke'} id="cs-fix" />
+          <Chapter n={num()} part="Fix · what was found" title={study.finding?.heading ?? 'Three times the system broke'} id="cs-fix" />
           {study.finding && (
             <>
               <div className={s.columns}>
@@ -171,7 +171,7 @@ export default function CaseStudyPage({ study }: { study: CaseStudy }) {
           )}
           {study.incidents && (
             <div className={s.incidents}>
-              <h3 className={s.subLabel}>Three times it broke</h3>
+              <h3 className={s.subLabel}>Three times the system broke</h3>
               <ol className={s.caseList}>
                 {CASES.map((c, i) => (
                   <li key={c.title[1]}>
@@ -225,7 +225,7 @@ export default function CaseStudyPage({ study }: { study: CaseStudy }) {
       {study.testimonial && (
         <figure className={s.quote}>
           <blockquote><p className={s.quoteText}>“{study.testimonial.quote}”</p></blockquote>
-          <figcaption className={s.cite}>{study.testimonial.name}<span>, {study.testimonial.role}</span></figcaption>
+          <figcaption className={s.cite}>{study.testimonial.name}{study.testimonial.role && <span>, {study.testimonial.role}</span>}</figcaption>
         </figure>
       )}
 

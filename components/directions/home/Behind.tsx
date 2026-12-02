@@ -19,7 +19,7 @@ export default function Behind() {
       </figure>
       <div className={s.copy}>
         <h2 id="behind-title" className={s.label}>Behind the work</h2>
-        <p className={s.first}>Before I built systems I worked the support desk, and ran customer success at BLUETOWN, owning accounts from the first conversation with customer satisfaction at 90%.</p>
+        <p className={s.first}>Before I built systems, I worked a support desk. Then I ran customer success at BLUETOWN, where I looked after accounts from the first conversation and kept customer satisfaction at 90%.</p>
         <p className={s.second}>I mentor girls learning to code with Girl Code Africa, and I have trained more than 100 women entrepreneurs in digital skills.</p>
       </div>
     </section>

@@ -71,7 +71,7 @@ export const PIECES: Piece[] = [
     lenses: [1, 2, 3],
     show: {
       1: {
-        caption: 'A leadership coach’s website, built in Next.js. It’s where people find her programmes and book.',
+        caption: 'I built this leadership coach’s website in Next.js. It’s where people find her programmes and book.',
         media: rec('gwen-new-demo', 1440, 900, 'Gwen Addo’s website in use'),
       },
       2: {
@@ -79,7 +79,7 @@ export const PIECES: Piece[] = [
         media: { kind: 'emails', items: [GWEN_EMAILS[0], GWEN_EMAILS[1], GWEN_EMAILS[3]] },
       },
       3: {
-        caption: 'Three times her system broke, and what I did about it.',
+        caption: 'Her system broke three times, and I fixed it each time.',
         media: { kind: 'cases' },
       },
     },
@@ -96,7 +96,7 @@ export const PIECES: Piece[] = [
     lenses: [1],
     show: {
       1: {
-        caption: 'The CRM behind Gwen Addo’s business, where her team sees every person, application and payment in one place. The numbers here are made up for the demo.',
+        caption: 'I built the CRM behind Gwen Addo’s business. Her team sees every person, application and payment there, in one place. The numbers here are made up for the demo.',
         media: rec('gwen-ops', 1280, 800, 'The Gwen Addo command center, on demo data'),
       },
     },
@@ -108,11 +108,11 @@ export const PIECES: Piece[] = [
     lenses: [1, 2],
     show: {
       1: {
-        caption: `Booking site for a registered dietitian in Accra. Her first paid booking came ${PROOF.firstBookingDays} days after launch.`,
+        caption: `I built this booking site for a registered dietitian in Accra. Her first paid booking came ${PROOF.firstBookingDays} days after launch.`,
         media: rec('finest-dietitian-demo', 1440, 900, 'Finest Dietitian’s website in use: the BMI calculator, then booking a consultation'),
       },
       2: {
-        caption: 'The emails each booking sets off: the confirmation, then a follow-up with a guide.',
+        caption: 'Each booking sets off two emails: the confirmation, then a follow-up with a guide.',
         media: { kind: 'emails', items: FD_EMAILS },
       },
     },
@@ -128,7 +128,7 @@ export const PIECES: Piece[] = [
     lenses: [2],
     show: {
       2: {
-        caption: 'At Zera, I built 17 live journeys for clients. They run on email, WhatsApp, Instagram and Messenger, and each step waits for the client to do something: sign, pay, reply.',
+        caption: 'At Zera, I built 17 live journeys for clients, on email, WhatsApp, Instagram and Messenger. Each step waits for the client to do something, like sign, pay or reply.',
         media: rec('journey-short', 1440, 900, 'A journey running in Orella: a client moves stage and the email goes out by itself'),
       },
     },
@@ -140,7 +140,7 @@ export const PIECES: Piece[] = [
     lenses: [1],
     show: {
       1: {
-        caption: 'The website for Orella, software that runs what happens to a business’s customers after they sign up. It walks you through the product and the pricing, and five questions tell you which plan fits.',
+        caption: 'I built the website for Orella, software that runs what happens to a business’s customers after they sign up. It walks you through the product and the pricing, and five questions tell you which plan fits.',
         media: rec('orella-site-demo', 1436, 896, 'Orella’s website in use'),
       },
     },
@@ -152,7 +152,7 @@ export const PIECES: Piece[] = [
     lenses: [1],
     show: {
       1: {
-        caption: 'Sales practice you do out loud. You call an AI buyer who has reasons they won’t tell you, and after the call you see what they were thinking and how you did.',
+        caption: 'Vocyx is sales practice you do out loud. You call an AI buyer who has reasons they won’t tell you. After the call, you see what they were thinking and how you did.',
         media: rec('vocyx-call', 1440, 900, 'A live call in Vocyx'),
       },
     },
@@ -164,7 +164,7 @@ export const PIECES: Piece[] = [
     lenses: [1],
     show: {
       1: {
-        caption: 'A study app I built to learn how software works. It turns real code into questions, then brings each one back just before you’d forget it.',
+        caption: 'Cold Recall is a study app I built to learn how software works. It turns real code into questions, then brings each one back just before you’d forget it.',
         media: rec('cold-recall', 1280, 800, 'Cold Recall in use'),
       },
     },
@@ -176,7 +176,7 @@ export const PIECES: Piece[] = [
     lenses: [1],
     show: {
       1: {
-        caption: 'A phone app that shows a Bible verse matching the time: at 4:17, a chapter 4, verse 17.',
+        caption: 'Luriel is a phone app that shows a Bible verse matching the time. At 4:17, it shows a chapter 4, verse 17.',
         media: rec('luriel', 540, 1116, 'Luriel on a phone'),
       },
     },
