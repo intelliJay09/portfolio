@@ -38,37 +38,37 @@ const TRACKS: { lane: Layer; name: string; line: string; proof: [string, string]
     name: 'Frontend development',
     line: 'I turn Figma designs into websites and web apps in React, Next.js and TypeScript. After launch, I keep them fast and easy to find in search.',
     proof: [
-      ['60%', 'more organic search traffic at Command Space after my technical SEO fixes, and a client site in Google’s top 3 for its main searches'],
+      ['60%', 'more visitors from Google search after my technical SEO fixes at Command Space. One client site reached Google’s top 3 for its main searches.'],
       [String(LIVE_SITES), 'live websites in my portfolio that you can open today'],
-      ['GHS 9,350', 'in six weeks. Finest Dietitian’s new booking site took five paid consultations in its first six weeks. The first came three days after launch.'],
+      ['GHS 9,350', 'in paid consultations through Finest Dietitian’s new booking site in its first six weeks. There were five, and the first came three days after launch.'],
     ],
-    tools: 'React, Next.js, TypeScript, JavaScript, Tailwind CSS, Figma, WordPress, WooCommerce, Payload CMS, PostgreSQL, Supabase, Git',
+    tools: 'Tools include React, Next.js, TypeScript, JavaScript, Tailwind CSS, Figma, WordPress, WooCommerce, Payload CMS, PostgreSQL, Supabase and Git.',
     href: '/portfolio/finest-dietitian',
-    cta: 'See the Finest Dietitian build',
+    cta: 'See how I built Finest Dietitian’s site',
   },
   {
     lane: 2,
     name: 'Lifecycle marketing',
-    line: 'I map a client’s whole customer journey, from sign-up and onboarding to win-back and long-term nurture. Then I automate each stage by email and WhatsApp, and track what it earns.',
+    line: 'I plan every stage of a client’s customer journey: sign-up, onboarding, follow-up, win-back and long-term nurture. Then I automate each one by email and WhatsApp, and track what it earns.',
     proof: [
-      ['1,695 emails', 'none sent by hand. One client’s whole customer journey, 39 stages long, ran on its own for 194 people.'],
-      ['GHS 67,400', 'with zero mismatches. One cohort’s payments came in through five channels, and every one matched its customer. 70% arrived outside business hours, and none were missed.'],
-      ['GHS 2,500', 'from one email. A post-event email turned straight into a strategy-session booking.'],
+      ['1,695 emails', 'sent to 194 people across one client’s 39-stage customer journey, and not one by hand.'],
+      ['GHS 67,400', 'in payments for one training cohort, through five channels. Every payment matched the right customer. 70% came in outside business hours, and none were missed.'],
+      ['GHS 2,500', 'from one email. Someone booked a strategy session straight from a follow-up sent after an event.'],
     ],
-    tools: 'Orella, a CRM I built, with Resend for email and the WhatsApp Cloud API. Also ActiveCampaign, Make.com and Paystack',
+    tools: 'Tools include Orella, a CRM I built, with Resend for email and the WhatsApp Cloud API for WhatsApp. I also use ActiveCampaign, Make.com and Paystack.',
     href: '/portfolio/gwen-addo',
     cta: 'See Gwen Addo’s customer journey',
   },
   {
     lane: 3,
     name: 'Customer success and support',
-    line: 'I solve customers’ technical problems, onboard them and manage their accounts, so they stay. At Zera, I’m the technical contact for every client.',
+    line: 'I solve customers’ technical problems, onboard new customers and manage their accounts. At Zera, I’m the one every client comes to when something breaks.',
     proof: [
       ['90%', 'customer satisfaction across my accounts for 14 months, as Customer Success Manager at BLUETOWN'],
-      ['15%', 'fewer policy cancellations at miLife Insurance, after I reached customers early with personal policy reviews'],
+      ['15%', 'fewer policy cancellations at miLife Insurance, because I reached out early to review policies with customers'],
       ['98%', 'accuracy on claims, questions and withdrawals at miLife Insurance'],
     ],
-    tools: 'Microsoft Dynamics, Business Central, ticketing systems, ProctorU, Meazure Learning, Google Workspace, Microsoft Office',
+    tools: 'Tools include Microsoft Dynamics, Business Central, ticketing systems, ProctorU, Meazure Learning, Google Workspace and Microsoft Office.',
     href: '#about-career',
     cta: 'See my work history',
   },
@@ -78,15 +78,15 @@ const TRACKS: { lane: Layer; name: string; line: string; proof: [string, string]
 const PRINCIPLES = [
   {
     title: 'I take a site from design to launch',
-    body: 'Then I keep it running. I’m the client’s one contact through the build, the testing, the speed work and the launch.',
+    body: 'Then I keep it running. The client talks to me the whole way through, from the first design to the fixes after launch.',
   },
   {
     title: 'Every stage gets its own message',
-    body: 'Sign-up, payment, onboarding, the event, the days after it and win-back each get their own timing and their own words.',
+    body: 'Someone who signed up yesterday needs a different message from someone who stopped coming a year ago. So each stage gets its own timing and its own words.',
   },
   {
     title: 'I plan around what customers ask',
-    body: 'I answered customers in four support and success jobs. So I plan each message around their questions before I open any tool.',
+    body: 'I’ve worked four support and success jobs, so I know what customers ask. I plan each message around their questions before I open any tool.',
   },
   {
     title: 'When something breaks, I find out why',
@@ -113,7 +113,7 @@ export default function AboutPage() {
         <div className={s.openWords}>
           <p className={s.kicker}>About</p>
           <Lines as="h1" className={s.title} lines={['I build websites, run', 'the customer lifecycle', 'and solve customers’', 'problems so they stay.']} />
-          <p className={s.bio}>I’m Jacqueline Amoako. I work remotely from Accra, Ghana, on GMT. At Zera, I lead lifecycle marketing and CRM automation. I also build the systems Zera’s clients run on, and I’m their technical contact.</p>
+          <p className={s.bio}>I’m Jacqueline Amoako, and I work remotely from Accra, Ghana (GMT). At Zera, I lead lifecycle marketing and CRM automation. I also build the websites and tools clients use, and I’m their contact for anything technical.</p>
           <p className={s.reach}>
             <a href={`mailto:${SITE.email}`} className={s.u}>{SITE.email}<Arrow /></a>
             <a href={SITE.sameAs[0]} target="_blank" rel="noopener noreferrer" className={s.u}>LinkedIn<Arrow out /></a>
@@ -135,7 +135,7 @@ export default function AboutPage() {
       <section className={s.section} aria-labelledby="about-what">
         <header className={s.chapter}>
           <p className={s.chapterPart}><span className={s.chapterN}>01</span>What I do</p>
-          <h2 id="about-what" className={s.statement}>Three kinds of work, and the proof for each.</h2>
+          <h2 id="about-what" className={s.statement}>I do three kinds of work, and each one has numbers behind it.</h2>
         </header>
         {/* role="list" keeps list meaning in Safari, which drops it from lists without bullets */}
         <ul className={s.tracks} role="list">
@@ -149,7 +149,7 @@ export default function AboutPage() {
                   <li key={label}><span className={s.proofValue}>{value}</span>{label}</li>
                 ))}
               </ul>
-              <p className={s.tools}>Tools include {t.tools}.</p>
+              <p className={s.tools}>{t.tools}</p>
               {t.href.startsWith('#')
                 ? <a href={t.href} className={s.u} data-jump="">{t.cta}<Arrow /></a>
                 : <Link href={t.href} className={s.u}>{t.cta}<Arrow /></Link>}
@@ -162,7 +162,7 @@ export default function AboutPage() {
       <section className={s.section} aria-labelledby="about-career">
         <header className={s.chapter}>
           <p className={s.chapterPart}><span className={s.chapterN}>02</span>Work history</p>
-          <h2 id="about-career" className={s.statement} tabIndex={-1}>Nine roles since 2019, newest first.</h2>
+          <h2 id="about-career" className={s.statement} tabIndex={-1}>I’ve had nine roles since 2019. The newest comes first.</h2>
         </header>
 
         <div className={s.career} data-career="">
@@ -255,7 +255,7 @@ export default function AboutPage() {
       <section className={`${s.section} ${s.howSection}`} aria-labelledby="about-how">
         <header className={s.chapter}>
           <p className={s.chapterPart}><span className={s.chapterN}>04</span>How I work</p>
-          <h2 id="about-how" className={s.statement}>Four things I do on every project.</h2>
+          <h2 id="about-how" className={s.statement}>I do four things on every project.</h2>
         </header>
         <ol className={s.how}>
           {PRINCIPLES.map((p, i) => (
