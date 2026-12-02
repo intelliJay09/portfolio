@@ -11,7 +11,8 @@ export const FULL = {
 export type Work = {
   slug: string
   name: string
-  url: string
+  /** The live site, when there is one */
+  url?: string
   /** What the site is, in plain words */
   line: string
   /** What she did on it */
@@ -49,6 +50,24 @@ export const WORK: Work[] = [
     role: 'Website',
     desk: img('command-space', 'desk'),
     phone: img('command-space', 'phone'),
+  },
+  // Heritage 100 and Symphony are not live: Heritage 100's domain now runs another agency's page,
+  // and Symphony's domain is parked (checked 2 Dec 2026). Their pictures are of her build, run from its code.
+  {
+    slug: 'heritage-100',
+    name: 'Heritage 100',
+    line: 'Sales website for a 10-storey residential development in Labone, Accra.',
+    role: 'Website',
+    desk: img('heritage-100', 'desk'),
+    phone: img('heritage-100', 'phone'),
+  },
+  {
+    slug: 'symphony-residences',
+    name: 'Symphony Residences',
+    line: 'Website for a residential development in Kanda, Accra, built to get buyers to ask for the brochure.',
+    role: 'Website',
+    desk: img('symphony', 'desk'),
+    phone: img('symphony', 'phone'),
   },
   {
     slug: 'anabs',
@@ -94,6 +113,15 @@ export const WORK: Work[] = [
     role: 'Website',
     desk: img('landmark-homes', 'desk'),
     phone: img('landmark-homes', 'phone'),
+  },
+  {
+    slug: 'ana-arkutu-consult',
+    name: 'Ana Arkutu Consult',
+    url: 'https://anaarkutu.com',
+    line: 'Property site for a real estate advisor in Ghana. I built the consultation booking and the phone layout.',
+    role: 'Website',
+    desk: img('ana-arkutu', 'desk'),
+    phone: img('ana-arkutu', 'phone'),
   },
   {
     slug: 'kline-designs',
