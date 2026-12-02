@@ -59,6 +59,15 @@ The homepage follows one sentence: "I build the software, run the journey behind
 - Deiterra was left out at her call: it has no live site.
 - Each recording was cut with `scripts/directions/cut-recording.py`, and its cues were checked by rendering each camera point.
 
+### About page rebuilt for recruiters on all three tracks (2026-12-02)
+
+- She applies for jobs on three tracks with equal weight: frontend, lifecycle marketing, and customer success and support. Recruiters from each read About, so every headline, bio and summary names all three, and no track leads alone.
+- The headline names the scope of each: "I build websites, run the customer lifecycle and solve customers' problems so they stay." The bio matches her Zera title (Lifecycle Marketing and CRM Automation Lead), then says she also builds the systems and is the technical contact.
+- "01 What I do" (`TRACKS` in `AboutPage.tsx`): three blocks, one per track, each with the same eight rows (lane, name, line, three numbers, tools, link). On wide screens the rows sit on a shared subgrid, so the numbers stay level when one name wraps. The live site count is computed from the case studies with a `liveUrl`.
+- Every number has a record: her CVs and work history in the knowledge base (`work-history.md`), the live sites, and four results she approved for this page in her job-search session (GHS 67,400, 1,695 emails, GHS 9,350, GHS 2,500). The 60% organic traffic and the top 3 ranking are Command Space results on her word. Never use 240%, 35%, "9 of 114" or a number 1 ranking.
+- The tools lines open with "Tools include", so no list reads as all she uses. Lifecycle names Orella with Resend and the WhatsApp Cloud API, as Orella's code sends them. Manychat stays off at her request.
+- The work history runs newest first, by start date, like LinkedIn. The timeline's cursor steps back to where each role began, rows above the one being read are ink, rows below are faint, and the lit bar draws on top (Zera and Command Space share the Build lane from November 2025). "See my work history" glides there in `AboutMotion.tsx`.
+
 ### Recordings (`public/directions/rec/`)
 
 - **On the homepage:**
