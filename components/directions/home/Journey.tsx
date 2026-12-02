@@ -25,7 +25,7 @@ const CUES: Cue[] = [
   [16.8, 'And the email goes out by itself: sent', [0.32, 0.22, 2]],
 ]
 
-const LEAD = 'At Zera, I built 17 live journeys for clients, on email, WhatsApp, Instagram and Messenger. They move on what the client does: a signature, a payment, a reply.'
+const LEAD = 'At Zera, I built 17 live journeys for clients, on email, WhatsApp, Instagram and Messenger. Each step waits for the client to do something, like sign, pay or reply.'
 
 // Each journey as the steps it takes, in order. Same facts as the live journeys, one step a line.
 const JOURNEYS: [string, string[]][] = [

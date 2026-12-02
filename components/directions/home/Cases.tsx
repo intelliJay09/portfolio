@@ -20,17 +20,17 @@ export const CASES: { title: [before: string, word: string, kind: Break]; rows: 
     title: ['Eleven people paid and heard ', 'nothing', 'gone'],
     rows: [
       ['What happened', 'After the masterclass, nine people who checked in and two who paid but missed it got none of the follow-up emails they were promised. None of them complained. I found it.'],
-      ['Cause', 'Two bugs. Anyone already in the system before they paid skipped the follow-up journey, and the recovery tool only looked for journeys that had stalled, so it couldn’t see people who were never enrolled.'],
-      ['Fix', 'Removed the condition, widened the recovery tool, and sent all eleven everything they were owed. Each email is keyed to the person, so nobody could get one twice.'],
+      ['Cause', 'There were two bugs. Anyone already in the system before they paid skipped the follow-up journey. And the recovery tool only looked for journeys that had stalled, so it couldn’t see people who were never enrolled.'],
+      ['Fix', 'I removed the rule that skipped them, widened the recovery tool, and sent all eleven everything they were owed. Each email is tied to one person, so nobody could get one twice.'],
       ['Client told', 'What happened, what I fixed, and that all eleven were caught up, before she had to ask.'],
     ],
   },
   {
-    title: ['A payment for one class would have landed in ', 'another', 'drift'],
+    title: ['A new class’s payments were set to land in ', 'another', 'drift'],
     rows: [
-      ['What happened', 'The client added a payment page for a new class on the same Paystack account. Before anyone paid, I checked what the payment webhook would do with it.'],
-      ['Cause', 'The webhook credited every payment to whichever event was active, which was the closed cohort. A new buyer would have been booked against it and sent the wrong welcome emails.'],
-      ['Fix', 'Each payment now matches its own payment page. Caught before a single customer was affected.'],
+      ['What happened', 'The client added a payment page for a new class on the same Paystack account. Before anyone paid, I checked how the site recorded payments from that page.'],
+      ['Cause', 'The site gave every payment to whichever event was active, and that was still the closed cohort. So payments from the new page were set to book people into the old cohort and send them its welcome emails.'],
+      ['Fix', 'Each payment now matches its own payment page. I caught it before a single customer was affected.'],
     ],
   },
   {

@@ -51,7 +51,7 @@ const INTENTS: Intent[] = [
     weak: ['page', 'pages', 'mobile', 'booking', 'convert', 'conversions'],
     heading: 'That’s a website job.',
     answer:
-      'I build sites people can find, trust and act on, in Next.js or WordPress. Fast on a phone, clear about the next step, and set up so everyone who books or enquires is someone you can follow up with.',
+      'I build sites in Next.js or WordPress that load fast on a phone and make the next step clear. Every booking or enquiry leaves you with someone you can follow up with.',
     proof: { text: 'Finest Dietitian’s first paid booking came three days after launch.', href: '/portfolio/finest-dietitian', link: 'Read the case study' },
   },
   {
@@ -63,8 +63,8 @@ const INTENTS: Intent[] = [
     weak: ['lead', 'register', 'conversion', 'quiet'],
     heading: 'That’s a customer journey job.',
     answer:
-      'I map every stage between sign-up and the first payment, then automate the email and WhatsApp messages that move people to the next one, and stop each message the moment someone acts.',
-    proof: { text: 'For Gwen Addo’s programme: 1,695 emails to 194 people, none sent by hand.', href: GWEN, link: 'See the whole journey' },
+      'I map every stage between sign-up and the first payment. Then I automate the email and WhatsApp messages that move people to the next stage, and each message stops the moment someone acts.',
+    proof: { text: 'Gwen Addo’s programme sent 1,695 emails to 194 people, none by hand.', href: GWEN, link: 'See the whole journey' },
   },
   {
     id: 'checkout',
@@ -74,7 +74,7 @@ const INTENTS: Intent[] = [
     words: ['abandoned', 'cart', 'carts', 'checkout', 'checkouts', 'basket'],
     heading: 'That’s a customer journey job.',
     answer:
-      'A checkout someone left is a warm lead. I set up the reminders that bring them back to finish, timed to when they are most likely to act.',
+      'Someone who left at checkout already wanted to buy. I set up the reminders that bring them back to finish.',
   },
   {
     id: 'retention',
@@ -84,7 +84,7 @@ const INTENTS: Intent[] = [
     words: ['retention', 'retain', 'churn', 'lapsed', 'inactive', 'loyalty', 'repeat', 'reactivate', 'winback', 'win-back', 'returning'],
     heading: 'That’s a customer journey job.',
     answer:
-      'Keeping customers is part of the journey. I find the people who have gone quiet, work out what brought them in the first time, and give them a real reason to come back.',
+      'I find the customers who’ve gone quiet and work out what brought them in the first time. Then I give them a real reason to come back.',
     proof: { text: 'Nine of Gwen Addo’s past customers came back, worth GHS 14,050.', href: GWEN, link: 'Read how' },
   },
   {
@@ -108,7 +108,7 @@ const INTENTS: Intent[] = [
     weak: ['fix', 'issue', 'issues', 'problem', 'problems', 'support', 'down'],
     heading: 'That’s a support job.',
     answer:
-      'I find the actual cause, fix it so it can’t happen again, and clean up after it, so the people affected hear from you before they have to ask.',
+      'I find what caused it and fix it so it can’t happen again. Then I put things right for everyone affected, so they hear from you before they have to ask.',
     proof: { text: 'Eleven of Gwen Addo’s customers had paid and heard nothing. I found why, fixed it and sent every email before the client knew.', href: GWEN, link: 'Read the case study' },
   },
   {
@@ -121,8 +121,8 @@ const INTENTS: Intent[] = [
     weak: ['pay', 'paid', 'money'],
     heading: 'That’s a support job, around payments.',
     answer:
-      'Money is where small gaps cost the most. I connect every payment channel to the CRM so each payment is matched, confirmed and followed up, whatever time it lands.',
-    proof: { text: 'GHS 67,400 across five payment channels with zero mismatches, and 70% of payments arrived outside business hours with none missed.', href: GWEN, link: 'Read the case study' },
+      'I connect every payment channel to the CRM. Each payment is matched to its customer, confirmed and followed up, whatever time it comes in.',
+    proof: { text: 'For Gwen Addo, GHS 67,400 came in across five payment channels with zero mismatches. 70% arrived outside business hours, and none were missed.', href: GWEN, link: 'Read the case study' },
   },
   {
     id: 'role',

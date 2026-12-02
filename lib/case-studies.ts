@@ -75,10 +75,10 @@ const gwenEmail = (name: string, height: number, subject: string, sentAt: string
 const gwenAddo: CaseStudy = {
   slug: 'gwen-addo',
   title: 'Gwen Addo',
-  line: 'Her whole customer journey, from the first sign-up to the next cohort.',
+  line: 'I built her whole customer journey, from the first sign-up to the next cohort.',
   metaTitle: 'Gwen Addo: customer lifecycle, CRM and website',
   metaDescription:
-    'How I mapped and automated the customer journey for a leadership-training business in Accra: 1,695 emails to 194 people with none sent by hand, and nine past attendees back for the next cohort.',
+    'I mapped and automated the customer journey for a leadership-training business in Accra. It sent 1,695 emails to 194 people, none by hand, and nine past attendees came back for the next cohort.',
   ogImage: '/images/case-studies/gwen-addo/og.jpg',
   facts: [
     { label: 'Client', value: 'Gwen Addo, leadership coach and author' },
@@ -104,7 +104,7 @@ const gwenAddo: CaseStudy = {
   journey: {
     heading: 'Six stages, each with its own timing and its own reason to stop',
     intro:
-      'Every message waits for a real moment in the customer’s journey, and every sequence checks before it sends. Once someone pays, books or comes back, the emails that no longer apply stop.',
+      'Every message waits for a real moment in the customer’s journey, and each sequence checks where the person is before it sends. Once someone pays, books or comes back, the emails that no longer apply stop.',
     stages: [
       {
         id: 'signed-up',
@@ -158,9 +158,9 @@ const gwenAddo: CaseStudy = {
         name: 'Past attendees',
         when: 'When a new cohort opens',
         says:
-          'An invitation back, the reason this cohort matters six days later, and a last call three days before registration closes. Anyone who doesn’t return is offered a paid one-on-one when it closes, with one follow-up five days later.',
+          'An invitation back, then six days later, why this cohort matters, and a last call three days before registration closes. Anyone who doesn’t return is offered a paid one-on-one when it closes, with one follow-up five days later.',
         stops: 'The moment they register again or book.',
-        result: 'Nine past attendees came back and paid GHS 14,050 for the next cohort. Three of them got these emails and registered after they started. Registration was about 5% whether or not someone got them, so I can’t say the emails caused it.',
+        result: 'Nine past attendees came back and paid GHS 14,050 for the next cohort. Three of them got these emails and registered after the emails started. Registration was about 5% whether or not someone got them, so I can’t say the emails caused it.',
         emails: [
           gwenEmail('alumni-invite', 1683, 'Come back to the room for The Character Advantage', 'When the cohort opens'),
           gwenEmail('alumni-why', 1633, 'Why The Character Advantage, and why now', '6 days later'),
@@ -172,7 +172,7 @@ const gwenAddo: CaseStudy = {
         name: 'Not now',
         when: 'Whenever a journey ends without a purchase',
         says:
-          'Nobody gets dropped. They join a long-term list and hear from Gwen every two weeks, one short letter at a time, until the next thing she runs is right for them.',
+          'Nobody gets dropped. Instead, they join a long-term list and hear from Gwen every two weeks, one short letter at a time, until the next thing she runs is right for them.',
         stops: 'When they unsubscribe.',
         emails: [
           gwenEmail('nurture-pool-positioning', 1633, 'Would a stranger get it in ten seconds?', 'Every two weeks'),
@@ -200,7 +200,7 @@ const gwenAddo: CaseStudy = {
       ],
     },
     response: [
-      'Now every payment is checked for a working email and phone the moment it lands, every attendee gets a confirm-your-seat link, and anyone on a higher-risk channel who hasn’t confirmed is flagged the day before.',
+      'Now every payment is checked for a working email and phone the moment it lands. Every attendee gets a confirm-your-seat link. And anyone on a higher-risk channel who hasn’t confirmed is flagged the day before.',
       'One cohort is a small sample, so the next step is testing WhatsApp check-ins by hand before building anything for them.',
     ],
   },
@@ -212,14 +212,14 @@ const gwenAddo: CaseStudy = {
       { value: 'GHS 67,400', label: 'across five payment channels, no mismatches' },
       { value: '70%', label: 'of payments arrived outside office hours, none missed' },
     ],
-    source: 'Queried from the CRM’s records for The Character Advantage, August 2026.',
+    source: 'The numbers come from the CRM’s records for The Character Advantage, August 2026.',
   },
   open: {
     heading: 'What’s still open',
     items: [
       {
         title: 'Scoring past attendees as warm, cooling or cold',
-        body: 'It needs real open and click data first. Scoring with none would mark everyone cold, so it waits until a full send cycle has been measured.',
+        body: 'This needs real open and click data first. With no data, everyone would score as cold, so it waits until a full send cycle has been measured.',
       },
       {
         title: 'A step above the one-on-one',
@@ -229,7 +229,7 @@ const gwenAddo: CaseStudy = {
   },
   site: {
     heading: 'The website came first',
-    body: 'I built her website in Next.js. It’s the front door to everything above: the masterclass, her book, strategy sessions and speaking.',
+    body: 'I built her website in Next.js. It’s the front door to everything she offers: the masterclass, her book, strategy sessions and speaking.',
     images: [
       {
         src: '/images/case-studies/gwen-addo/site-rebuild-home-mobile.webp',
@@ -254,10 +254,10 @@ const finest = (name: string, height: number, subject: string, sentAt: string): 
 const finestDietitian: CaseStudy = {
   slug: 'finest-dietitian',
   title: 'Finest Dietitian',
-  line: 'A booking site where every patient becomes someone she can stay in touch with.',
+  line: 'I built a booking site where every patient becomes someone she can stay in touch with.',
   metaTitle: 'Finest Dietitian: a booking site that keeps every patient',
   metaDescription:
-    'How I built a booking website for a registered dietitian in Accra, from calendar and payment to the emails that follow, so every booking leaves her with a patient she can contact again.',
+    'I built a booking website for a registered dietitian in Accra, with the calendar, the payment and the emails that follow. Every booking leaves her with a patient she can contact again.',
   ogImage: '/images/case-studies/finest-dietitian/og.jpg',
   facts: [
     { label: 'Client', value: 'Fredericka Doku, registered dietitian in Accra' },
@@ -286,23 +286,23 @@ const finestDietitian: CaseStudy = {
     stages: [
       {
         id: 'visit',
-        name: 'They land on the site',
+        name: 'A patient lands on the site',
         when: 'The first visit',
-        says: 'A site built to earn trust before it asks for anything.',
+        says: 'The patient gets a first look at her and her work.',
         emails: [],
         screen: { src: '/images/case-studies/finest-dietitian/site-home.webp', alt: 'The Finest Dietitian homepage', width: 1440, height: 900 },
       },
       {
         id: 'pick',
-        name: 'They pick a consultation and a time',
+        name: 'The patient picks a consultation and a time',
         when: 'Before booking',
-        says: 'They choose a consultation, then a time from her live calendar.',
+        says: 'The times shown come straight from her live calendar.',
         emails: [],
         screen: { src: '/images/case-studies/finest-dietitian/site-book.webp', alt: 'The booking page: a general consultation, online, with the times open on her calendar', width: 1440, height: 900 },
       },
       {
         id: 'pay',
-        name: 'They pay',
+        name: 'The patient pays',
         when: 'At checkout',
         says: 'Payment is on Paystack, by mobile money or card.',
         emails: [],
@@ -317,7 +317,7 @@ const finestDietitian: CaseStudy = {
       },
       {
         id: 'guide',
-        name: 'They join her list',
+        name: 'The patient joins her list',
         when: 'One tick on the booking form',
         says: 'Ticking the box sends the free PCOS guide straight away and adds the patient to her list, so she can write to them again.',
         emails: [finest('guide', 544, 'Here’s your PCOS guide', 'On sign-up')],
@@ -333,7 +333,7 @@ const finestDietitian: CaseStudy = {
   },
   site: {
     heading: 'The website',
-    body: 'The front door to everything above, built to earn trust before it asks for anything.',
+    body: 'I built the site to earn a patient’s trust before it asks for anything.',
     images: [
       {
         src: '/images/case-studies/finest-dietitian/site-home-mobile.webp',
@@ -408,10 +408,10 @@ const SITES: CaseStudy[] = [
   siteStudy({
     slug: 'command-space',
     title: 'Command Space',
-    line: 'The website for Command Space, a digital marketing agency in the US, the UK and Ghana.',
+    line: 'Command Space is a digital marketing agency in the US, the UK and Ghana.',
     metaTitle: 'Command Space: the agency’s Next.js website',
     metaDescription:
-      'The Next.js website for Command Space, a digital marketing agency in the US, UK and Ghana, with a page for each of its ten services and a brief form on the homepage.',
+      'I built the Next.js website for Command Space, a digital marketing agency in the US, UK and Ghana. It has a page for each of its ten services and a brief form on the homepage.',
     client: 'Command Space, digital marketing agency',
     role: 'I built the site and keep it running',
     year: '2024 to now',
@@ -432,10 +432,10 @@ const SITES: CaseStudy[] = [
   siteStudy({
     slug: 'heritage-100',
     title: 'Heritage 100',
-    line: 'The sales website for Heritage 100, a 10-storey residential development in Labone, Accra.',
+    line: 'Heritage 100 is a 10-storey residential development in Labone, Accra.',
     metaTitle: 'Heritage 100: the sales website for a development in Accra',
     metaDescription:
-      'The Next.js sales website for Heritage 100 in Labone, Accra: a page for each residence, soft mortgages and rental income projections for investors, and brochure and contact forms that send every lead to HubSpot.',
+      'I built the Next.js sales website for Heritage 100 in Labone, Accra. It has a page for each residence, soft mortgages and rental income projections for investors, and brochure and contact forms that send every lead to HubSpot.',
     client: 'Golden Coast Developers',
     year: '2025',
     stack: 'Next.js and HubSpot',
@@ -454,10 +454,10 @@ const SITES: CaseStudy[] = [
   siteStudy({
     slug: 'symphony-residences',
     title: 'Symphony Residences',
-    line: 'The website for Symphony Residences, a luxury residential development in Kanda, Accra.',
+    line: 'Symphony Residences is a luxury residential development in Kanda, Accra.',
     metaTitle: 'Symphony Residences: the website for a development in Accra',
     metaDescription:
-      'The Next.js website for Symphony Residences in Kanda, Accra: a page for each of its four residences, and brochure, viewing and reservation forms that give every enquiry a reference number.',
+      'I built the Next.js website for Symphony Residences in Kanda, Accra. It has a page for each of its four residences, and brochure, viewing and reservation forms that give every enquiry a reference number.',
     client: 'Symphony Residences',
     year: '2025',
     stack: 'Next.js',
@@ -476,10 +476,10 @@ const SITES: CaseStudy[] = [
   siteStudy({
     slug: 'anabs',
     title: 'Anabs',
-    line: 'The website for Anabs, a residential tower in North Dzorwulu, Accra.',
+    line: 'Anabs is a residential tower in North Dzorwulu, Accra.',
     metaTitle: 'Anabs: the website for a residential tower in Accra',
     metaDescription:
-      'The WordPress website for Anabs, a residential tower in North Dzorwulu, Accra: a page for each residence with its floor plans and pricing, the payment terms, and a form to reserve a unit.',
+      'I built the WordPress website for Anabs, a residential tower in North Dzorwulu, Accra. It has a page for each residence with its floor plans and pricing, the payment terms, and a form to reserve a unit.',
     client: 'Anabs Limited',
     year: '2025',
     stack: 'WordPress',
@@ -500,10 +500,10 @@ const SITES: CaseStudy[] = [
   siteStudy({
     slug: 'eleven-eleven-ghana',
     title: 'Eleven Eleven',
-    line: 'The website for Eleven Eleven, a beachfront resort in Ghana where you can buy an apartment, a villa or a penthouse.',
+    line: 'Eleven Eleven is a beachfront resort in Ghana where you can buy an apartment, a villa or a penthouse.',
     metaTitle: 'Eleven Eleven: the website for a beachfront resort in Ghana',
     metaDescription:
-      'The WordPress website for Eleven Eleven, a beachfront resort in Ghana: every unit with its starting price, life at the resort, and what owners get as investors.',
+      'I built the WordPress website for Eleven Eleven, a beachfront resort in Ghana. It shows every unit with its starting price, life at the resort, and what owners get as investors.',
     client: 'Eleven Eleven Ghana',
     year: '2024',
     stack: 'WordPress',
@@ -524,10 +524,10 @@ const SITES: CaseStudy[] = [
   siteStudy({
     slug: 'girl-code-africa',
     title: 'GirlCode Africa',
-    line: 'The website for GirlCode Africa, a non-profit teaching girls and young women across Africa to code.',
+    line: 'GirlCode Africa is a non-profit teaching girls and young women across Africa to code.',
     metaTitle: 'GirlCode Africa: the website for a coding non-profit',
     metaDescription:
-      'The WordPress website for GirlCode Africa, a non-profit teaching girls and young women to code: the courses, a form to register a child, and ways to donate.',
+      'I built the WordPress website for GirlCode Africa, a non-profit teaching girls and young women to code. It has the courses, a form to register a child, and ways to donate.',
     client: 'GirlCode Africa, a non-profit',
     year: '2025',
     stack: 'WordPress',
@@ -547,10 +547,10 @@ const SITES: CaseStudy[] = [
   siteStudy({
     slug: 'eden-heights',
     title: 'Eden Heights',
-    line: 'The website for Eden Heights, an apartment development in West Hills, Accra.',
+    line: 'Eden Heights is an apartment development in West Hills, Accra.',
     metaTitle: 'Eden Heights: the website for an apartment development in Accra',
     metaDescription:
-      'The WordPress website for Eden Heights in Accra: a virtual tour of the whole site and a page for each of its six apartment types, with the starting price and floor plan.',
+      'I built the WordPress website for Eden Heights in Accra. It has a virtual tour of the whole site and a page for each of its six apartment types, with the starting price and floor plan.',
     client: 'Eden Heights',
     year: '2025',
     stack: 'WordPress',
@@ -570,10 +570,10 @@ const SITES: CaseStudy[] = [
   siteStudy({
     slug: 'landmark-homes',
     title: 'Landmark Homes',
-    line: 'The website for Landmark Homes, a residential developer in Accra.',
+    line: 'Landmark Homes is a residential developer in Accra.',
     metaTitle: 'Landmark Homes: the website for a residential developer in Accra',
     metaDescription:
-      'The WordPress website for Landmark Homes: a page for each of its three developments and each apartment type, from studios to penthouses.',
+      'I built the WordPress website for Landmark Homes. It has a page for each of its three developments and each apartment type, from studios to penthouses.',
     client: 'Landmark Homes',
     year: '2025',
     stack: 'WordPress',
@@ -592,10 +592,10 @@ const SITES: CaseStudy[] = [
   siteStudy({
     slug: 'ana-arkutu-consult',
     title: 'Ana Arkutu Consult',
-    line: 'The website for Ana Arkutu Consult, a real estate advisor in Ghana.',
+    line: 'Ana Arkutu Consult is a real estate advisor in Ghana.',
     metaTitle: 'Ana Arkutu Consult: consultation booking for a real estate advisor',
     metaDescription:
-      'Consultation booking and the phone layout for Ana Arkutu Consult, a real estate advisor in Ghana whose site has property listings, a blog and an admin dashboard.',
+      'I built the consultation booking and the phone layout for Ana Arkutu Consult, a real estate advisor in Ghana. The site also has property listings, a blog and an admin dashboard.',
     client: 'Ana Arkutu Consult',
     role: 'I built the consultation booking and the phone layout',
     year: '2025',
@@ -615,10 +615,10 @@ const SITES: CaseStudy[] = [
   siteStudy({
     slug: 'kline-designs',
     title: 'K_Line Designs',
-    line: 'The website for K_Line Designs, an architecture and interior design firm in Accra.',
+    line: 'K_Line Designs is an architecture and interior design firm in Accra.',
     metaTitle: 'K_Line Designs: the website for an architecture firm in Accra',
     metaDescription:
-      'The WordPress website for K_Line Designs, an architecture and interior design firm in Accra: its services, its process and its projects across Africa and the US.',
+      'I built the WordPress website for K_Line Designs, an architecture and interior design firm in Accra. It shows its services, its process and its projects across Africa and the US.',
     client: 'K_Line Designs LTD',
     year: '2025',
     stack: 'WordPress',
@@ -637,11 +637,11 @@ const SITES: CaseStudy[] = [
   }),
   siteStudy({
     slug: 'emmanuel-kotia',
-    title: 'Dr. Emmanuel Kotia',
-    line: 'The website for Dr Emmanuel Kotia, with his career, his publications and his service in one place.',
-    metaTitle: 'Dr. Emmanuel Kotia: a website for his career and publications',
+    title: 'Dr Emmanuel Kotia',
+    line: 'Dr Emmanuel Kotia’s website puts his career, his publications and his service in one place.',
+    metaTitle: 'Dr Emmanuel Kotia: a website for his career and publications',
     metaDescription:
-      'The WordPress website for Dr Emmanuel Kotia: his education, his publications, his service in pictures, and his news and articles.',
+      'I built the WordPress website for Dr Emmanuel Kotia. It shows his education, his publications, his service in pictures, and his news and articles.',
     client: 'Dr Emmanuel Kotia',
     year: '2023',
     stack: 'WordPress',
