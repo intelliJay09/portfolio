@@ -6,7 +6,7 @@ The redesign replaced the old site on jacquelineamoako.com on 2026-11-25. Awwwar
 
 ### Where it lives and how it ships
 
-- Worktree `~/projects/portfolio-worktrees/directions`, branch `design/directions`. `origin/main` matches it; the last deploy was `9bc3bd9`. The main checkout (`~/projects/portfolio`) is still on `content/recruiter-ready`, which was merged into the redesign and is now superseded; its local `main` tracks `origin/main`.
+- Worktree `~/projects/portfolio-worktrees/directions`, branch `design/directions`. The last deploy was `ccdecd4` on 2026-12-02: pull request 2, squash merged, which added three case studies and the About title fix. `design/directions` stops at `89fe7b7`, which the squash merge already includes, so move it to `origin/main` before the next change there. The main checkout (`~/projects/portfolio`) is still on `content/recruiter-ready`, which was merged into the redesign and is now superseded; its local `main` tracks `origin/main`.
 - Dev server: `./node_modules/.bin/next dev -p 4417` in the worktree.
 - Production deploys when `main` is pushed (Vercel project `portfolio`, team zeradynamics, git-linked, production branch `main`). Push only when she says deploy. A fast-forward was used each time: `git push origin design/directions:main`.
 - A pushed branch gets a preview build. Previews are protected: check them with `vercel curl <url>`, not plain curl.
