@@ -62,7 +62,7 @@ const TRACKS: { lane: Layer; name: string; line: string; proof: [string, string]
   {
     lane: 3,
     name: 'Customer success and support',
-    line: 'I solve customers’ technical problems, onboard them and manage their accounts, so they stay. At Zera, I’m the technical contact for every client whose systems I run.',
+    line: 'I solve customers’ technical problems, onboard them and manage their accounts, so they stay. At Zera, I’m the technical contact for every client.',
     proof: [
       ['90%', 'customer satisfaction across my accounts for 14 months, as Customer Success Manager at BLUETOWN'],
       ['15%', 'fewer policy cancellations at miLife Insurance, after I reached customers early with personal policy reviews'],
@@ -113,7 +113,7 @@ export default function AboutPage() {
         <div className={s.openWords}>
           <p className={s.kicker}>About</p>
           <Lines as="h1" className={s.title} lines={['I build websites, run', 'the customer lifecycle', 'and solve customers’', 'problems so they stay.']} />
-          <p className={s.bio}>I’m Jacqueline Amoako. I work remotely from Accra, Ghana, on GMT. At Zera, I lead lifecycle marketing and CRM automation. I also build the systems my clients’ businesses run on, and I’m their technical contact.</p>
+          <p className={s.bio}>I’m Jacqueline Amoako. I work remotely from Accra, Ghana, on GMT. At Zera, I lead lifecycle marketing and CRM automation. I also build the systems Zera’s clients run on, and I’m their technical contact.</p>
           <p className={s.reach}>
             <a href={`mailto:${SITE.email}`} className={s.u}>{SITE.email}<Arrow /></a>
             <a href={SITE.sameAs[0]} target="_blank" rel="noopener noreferrer" className={s.u}>LinkedIn<Arrow out /></a>
