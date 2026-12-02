@@ -36,7 +36,7 @@ const FEATURED: Piece[] = [
   {
     name: 'Orella',
     kind: 'Website',
-    line: 'The website for Orella, a customer lifecycle platform: the product tour, the pricing, and a five-question plan finder that recommends a plan.',
+    line: 'I built the website for Orella, a customer lifecycle platform. It has the product tour, the pricing, and a plan finder that asks five questions and recommends a plan.',
     stack: ['Next.js'],
     rec: 'orella-site-demo',
     duration: 20.6,
@@ -54,7 +54,7 @@ const FEATURED: Piece[] = [
   {
     name: 'Gwen Addo',
     kind: 'Website',
-    line: 'A leadership coach’s website, built in Next.js. It’s where people find her programmes and book.',
+    line: 'I built this leadership coach’s website in Next.js. It’s where people find her programmes and book.',
     stack: ['Next.js'],
     // The steps are shared with her case study (lib/directions/recordings.ts)
     rec: 'gwen-new-demo',
@@ -65,7 +65,7 @@ const FEATURED: Piece[] = [
   {
     name: 'Vocyx',
     kind: 'App',
-    line: 'Voice-first sales training. You talk live with an AI buyer who holds a hidden brief, then the brief is revealed and the call is graded.',
+    line: 'Vocyx is sales training you do out loud. You talk live with an AI buyer who has a hidden brief. Then the app shows you the brief and grades the call.',
     stack: ['Next.js', 'Gemini Live', 'Postgres', 'Expo'],
     rec: 'vocyx-call',
     duration: 101.3,
@@ -74,7 +74,7 @@ const FEATURED: Piece[] = [
       [3, 'Live call. Yaw picks up first', [0.58, 0.45, 1.6]],
       [12, 'He pushes back, and every line is transcribed as it’s said', [0.585, 0.72, 1.75]],
       [68, 'Grading the call against what Yaw was really thinking', [0.58, 0.42, 1.2]],
-      [70.6, 'A scripted test call, graded honestly. Then what Yaw wasn’t telling you', [0.55, 0.33, 1.4]],
+      [70.6, 'A scripted test call and its grade. Then what Yaw wasn’t telling you', [0.55, 0.33, 1.4]],
       [78, 'His real objection, then his private thoughts, line by line', [0.55, 0.45, 1.45]],
     ],
     live: { href: 'https://vocyx.zerahq.com', label: 'vocyx.zerahq.com' },

@@ -59,6 +59,24 @@ The homepage follows one sentence: "I build the software, run the journey behind
 - Deiterra was left out at her call: it has no live site.
 - Each recording was cut with `scripts/directions/cut-recording.py`, and its cues were checked by rendering each camera point.
 
+### About page rebuilt for recruiters on all three tracks (2026-12-02)
+
+- She applies for jobs on three tracks with equal weight: frontend, lifecycle marketing, and technical customer support. That is the third track's one name everywhere on the site (her call, 2026-12-02). Only her real job titles and the short page title ("Support") differ. Recruiters from each read About, so every headline, bio and summary names all three, and no track leads alone.
+- The headline names the scope of each: "I build websites, run the customer lifecycle and solve customers' problems so they stay." The bio matches her Zera title (Lifecycle Marketing and CRM Automation Lead), then says she also builds the systems and is the technical contact.
+- "01 What I do" (`TRACKS` in `AboutPage.tsx`): three blocks, one per track, each with the same eight rows (lane, name, line, three numbers, tools, link). On wide screens the rows sit on a shared subgrid, so the numbers stay level when one name wraps. The live site count is computed from the case studies with a `liveUrl`.
+- Every number has a record: her CVs and work history in the knowledge base (`work-history.md`), the live sites, and four results she approved for this page in her job-search session (GHS 67,400, 1,695 emails, GHS 9,350, GHS 2,500). The 60% organic traffic and the top 3 ranking are Command Space results on her word. Never use 240%, 35%, "9 of 114" or a number 1 ranking.
+- The tools lines open with "Tools include", so no list reads as all she uses. Lifecycle names Orella with Resend and the WhatsApp Cloud API, as Orella's code sends them. Manychat stays off at her request.
+- The work history runs newest first, by start date, like LinkedIn. The timeline's cursor steps back to where each role began, rows above the one being read are ink, rows below are faint, and the lit bar draws on top (Zera and Command Space share the Build lane from November 2025). "See my work history" glides there in `AboutMotion.tsx`.
+- Zera is her employer on the site: write plain "clients", never "my clients" or "Zera's clients" (her call, 2026-12-02).
+
+### Humanizer pass on every page (2026-12-02)
+
+- She asked for the humanizer on all pages after the About copy passed the checker script but still didn't sound human. The script only catches banned words, so every line on the 20 public pages, plus the typed-question answers in `triage.ts`, was read aloud against the skill's five checks. Only lines that failed were rewritten.
+- What changed: card and case study lines in the banned "Noun, past-participle." shape ("A leadership coach's website, built in Next.js.") or with no verb became sentences. Sentences opening on "They" were reworded. The Gwen Addo Case 02 story lost its "would have" results. "showcase" is gone. Search descriptions became full sentences, and the contact one now names all three tracks.
+- Case study testimonials with no role no longer print a trailing comma (`CaseStudyPage.tsx`). His name is "Dr Emmanuel Kotia" everywhere a visitor sees it. `content.json` keeps "Dr." because it only feeds the GA4 event label.
+- Left as they are on purpose: client quotes (their own words), Google's reCAPTCHA notice, "Payload CMS", and "link" where it names a thing visitors see (payment link, Google Meet link).
+- How to check copy: save each page's HTML from the dev server, split it into one line per block of text, and run `humanize_check.py`, `sx1_check.py` and `fact_diff.py` on the before and after text. The checker joins label lines with no full stop into one long sentence, so its reading grades and long-sentence warnings on case studies are noise.
+
 ### Recordings (`public/directions/rec/`)
 
 - **On the homepage:**
@@ -92,6 +110,9 @@ The homepage follows one sentence: "I build the software, run the journey behind
 
 ### Open
 
+- Pull request 3 is where work stopped (2026-12-02). Branch `content/about-sx1`, worktree `~/projects/portfolio-worktrees/about-sx1`, on GitHub. It holds the About rebuild, the humanizer pass on every page, and one name for the third track. It is not merged, so the live About page is still the old one. Next: her yes, then squash merge, which deploys.
+- Her one decision left on pull request 3: whether to trim the portfolio page's first screen (82 words, 81 on the live site).
+- The main checkout (`~/projects/portfolio`, branch `content/recruiter-ready`) has one uncommitted edit: four new results headlines in `content.json`. Pull request 3 puts the same four results on About, so that edit isn't needed for the live site. Backup: `.backup-headlines-1796206777`.
 - A test on a real phone (every phone check so far was emulated).
 - Confirm one live contact submission end to end through Resend (not yet checked in a browser: the machine's network was too slow on launch night).
 - Homepage: the audit counts 9 to 10 text sizes against a winners' median of 7, and its only accessibility flag is a contrast reading on the "jam" word in Cases, taken mid-animation.

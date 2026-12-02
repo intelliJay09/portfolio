@@ -1,14 +1,20 @@
-// About, on the redesign's ground. It answers one question a visitor has after the portfolio:
-// why does one person build, run and fix? Because she held each side of the customer first.
-// Order: who she is (the line, the bio, the portrait), where the three came from (the page's one
-// signature: her nine roles drawn in the portfolio's three lanes, Build, Run and Fix, with the
-// role being read lit as you scroll), what she gives back (teaching), how she works, the way on.
+// About, on the redesign's ground. Recruiters for each of her three job tracks read it (frontend,
+// lifecycle marketing, technical customer support), so each track gets the same space and the
+// same kind of proof, near the top (her call, 2026-12-02). Each block answers what that recruiter
+// checks first: the scope of the work in their words, numbers, the tools they filter on, and a link
+// to proof. Every number has a record behind it: the live sites, the build records, her confirmed
+// work history and CVs.
+// Order: who she is (the line, the bio, the portrait), what she does (the three tracks, each with
+// its proof), her work history (the page's one signature: her nine roles, newest first, drawn in
+// the portfolio's three lanes, Build, Run and Fix, with the role being read lit as you scroll),
+// what she gives back (teaching), how she works, the way on. The copy follows SX1, plain language.
 // Every section renders complete on the server; AboutMotion adds the reveals and the lit lanes.
 
 import type { CSSProperties } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ROLES, span, type Role } from '../../../lib/directions/about'
+import { caseStudySlugs, getCaseStudy } from '../../../lib/case-studies'
 import { LENS_WORDS } from '../../../lib/directions/portfolio'
 import type { Layer } from '../../../lib/directions/triage'
 import { SITE } from '../../../lib/site'
@@ -22,22 +28,69 @@ import Arrow from '../shared/Arrow'
 const LANES: Layer[] = [1, 2, 3]
 const START = 2019
 
+// Counted from the case studies, so the number moves when a site is added or comes down
+const LIVE_SITES = caseStudySlugs().filter((slug) => getCaseStudy(slug)?.liveUrl).length
+
+// One block per job track, in the headline's order, each built the same way
+const TRACKS: { lane: Layer; name: string; line: string; proof: [string, string][]; tools: string; href: string; cta: string }[] = [
+  {
+    lane: 1,
+    name: 'Frontend development',
+    line: 'I turn Figma designs into websites and web apps in React, Next.js and TypeScript. After launch, I keep them fast and easy to find in search.',
+    proof: [
+      ['60%', 'more visitors from Google search after my technical SEO fixes at Command Space. One client site reached Google’s top 3 for its main searches.'],
+      [String(LIVE_SITES), 'live websites in my portfolio that you can open today'],
+      ['GHS 9,350', 'in paid consultations through Finest Dietitian’s new booking site in its first six weeks. There were five, and the first came three days after launch.'],
+    ],
+    tools: 'Tools include React, Next.js, TypeScript, JavaScript, Tailwind CSS, Figma, WordPress, WooCommerce, Payload CMS, PostgreSQL, Supabase and Git.',
+    href: '/portfolio/finest-dietitian',
+    cta: 'See how I built Finest Dietitian’s site',
+  },
+  {
+    lane: 2,
+    name: 'Lifecycle marketing',
+    line: 'I plan every stage of a client’s customer journey: sign-up, onboarding, follow-up, win-back and long-term nurture. Then I automate each one by email and WhatsApp, and track what it earns.',
+    proof: [
+      ['1,695 emails', 'sent to 194 people across one client’s 39-stage customer journey, and not one by hand.'],
+      ['GHS 67,400', 'in payments for one training cohort, through five channels. Every payment matched the right customer. 70% came in outside business hours, and none were missed.'],
+      ['GHS 2,500', 'from one email. Someone booked a strategy session straight from a follow-up sent after an event.'],
+    ],
+    tools: 'Tools include Orella, a CRM I built, with Resend for email and the WhatsApp Cloud API. I also use ActiveCampaign, Make.com and Paystack.',
+    href: '/portfolio/gwen-addo',
+    cta: 'See Gwen Addo’s customer journey',
+  },
+  {
+    lane: 3,
+    name: 'Technical customer support',
+    line: 'I solve customers’ technical problems, onboard new customers and manage their accounts. At Zera, I’m the one every client comes to when something breaks.',
+    proof: [
+      ['90%', 'customer satisfaction across my accounts for 14 months, as Customer Success Manager at BLUETOWN'],
+      ['15%', 'fewer policy cancellations at miLife Insurance, after I reached out early to review policies with customers'],
+      ['98%', 'accuracy on claims, questions and withdrawals at miLife Insurance'],
+    ],
+    tools: 'Tools include Microsoft Dynamics, Business Central, ticketing systems, ProctorU, Meazure Learning, Google Workspace and Microsoft Office.',
+    href: '#about-career',
+    cta: 'See my work history',
+  },
+]
+
+// Build, run, support, then fix what breaks: every track has at least one
 const PRINCIPLES = [
   {
-    title: 'I start with the customer',
-    body: 'I started on support and success desks, so I plan every message from the customer’s side before I open a tool.',
+    title: 'I take a site from design to launch',
+    body: 'Then I keep it running. The client talks to me the whole way through, from the first design to the fixes after launch.',
   },
   {
     title: 'Every stage gets its own message',
-    body: 'Sign-up, payment, onboarding, the day itself, the days after, win-back. Each one has its own timing and its own words.',
+    body: 'Someone who signed up yesterday needs a different message from someone who stopped coming a year ago. So each stage gets its own timing and its own words.',
   },
   {
-    title: 'Nothing sends without checking first',
-    body: 'Every sequence checks before it sends, so someone who has already paid or booked never gets an email that no longer applies to them.',
+    title: 'I plan around what customers ask',
+    body: 'I’ve worked four support and success jobs, so I know what customers ask. I plan each message around their questions before I open any tool.',
   },
   {
-    title: 'When the fix is on the site, I build it',
-    body: 'I’m also a frontend developer, so when the problem is in the product and not the inbox, I fix it there.',
+    title: 'When something breaks, I find out why',
+    body: 'I once found 11 customers who weren’t getting their after-purchase emails. I traced why, fixed it so it can’t happen again, and caught them all up before the client knew.',
   },
 ]
 
@@ -59,8 +112,8 @@ export default function AboutPage() {
       <header className={s.open}>
         <div className={s.openWords}>
           <p className={s.kicker}>About</p>
-          <Lines as="h1" className={s.title} lines={['I started on the', 'customer’s side', 'of the screen.']} />
-          <p className={s.bio}>I’m Jacqueline Amoako, a lifecycle and growth marketer and frontend developer in Accra. I build websites, and the email and WhatsApp automation behind them.</p>
+          <Lines as="h1" className={s.title} lines={['I build websites, run', 'the customer lifecycle', 'and solve customers’', 'problems so they stay.']} />
+          <p className={s.bio}>I’m Jacqueline Amoako, and I work remotely from Accra, Ghana (GMT). At Zera, I lead lifecycle marketing and CRM automation. I also build the websites and tools clients use, and I’m their contact for anything technical.</p>
           <p className={s.reach}>
             <a href={`mailto:${SITE.email}`} className={s.u}>{SITE.email}<Arrow /></a>
             <a href={SITE.sameAs[0]} target="_blank" rel="noopener noreferrer" className={s.u}>LinkedIn<Arrow out /></a>
@@ -78,11 +131,38 @@ export default function AboutPage() {
         </figure>
       </header>
 
-      {/* ---------- Where the three came from (the signature) ---------- */}
+      {/* ---------- What she does: the three tracks, equal ---------- */}
+      <section className={s.section} aria-labelledby="about-what">
+        <header className={s.chapter}>
+          <p className={s.chapterPart}><span className={s.chapterN}>01</span>What I do</p>
+          <h2 id="about-what" className={s.statement}>I do three kinds of work, and each one has numbers behind it.</h2>
+        </header>
+        {/* role="list" keeps list meaning in Safari, which drops it from lists without bullets */}
+        <ul className={s.tracks} role="list">
+          {TRACKS.map((t) => (
+            <li key={t.name} className={s.trackCard}>
+              <p className={s.trackLane}>{LENS_WORDS[t.lane]}</p>
+              <h3 className={s.trackName}>{t.name}</h3>
+              <p className={s.trackLine}>{t.line}</p>
+              <ul className={s.proof} role="list">
+                {t.proof.map(([value, label]) => (
+                  <li key={label}><span className={s.proofValue}>{value}</span>{label}</li>
+                ))}
+              </ul>
+              <p className={s.tools}>{t.tools}</p>
+              {t.href.startsWith('#')
+                ? <a href={t.href} className={s.u} data-jump="">{t.cta}<Arrow /></a>
+                : <Link href={t.href} className={s.u}>{t.cta}<Arrow /></Link>}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* ---------- Work history, newest first (the signature) ---------- */}
       <section className={s.section} aria-labelledby="about-career">
         <header className={s.chapter}>
-          <p className={s.chapterPart}><span className={s.chapterN}>01</span>Where the three came from</p>
-          <h2 id="about-career" className={s.statement}>Seven years of answering customers, keeping them, and building what they use.</h2>
+          <p className={s.chapterPart}><span className={s.chapterN}>02</span>Work history</p>
+          <h2 id="about-career" className={s.statement} tabIndex={-1}>I’ve had nine roles since 2019. The newest comes first.</h2>
         </header>
 
         <div className={s.career} data-career="">
@@ -118,7 +198,7 @@ export default function AboutPage() {
                 key={r.org}
                 className={r.line ? s.role : `${s.role} ${s.roleShort}`}
                 data-role={i}
-                data-at={pct(index(r.to ?? now) + 1)}
+                data-at={pct(index(r.from))}
               >
                 <p className={s.when}>{span(r)}</p>
                 <h3 className={s.org}>{r.org}</h3>
@@ -141,10 +221,10 @@ export default function AboutPage() {
       <section className={`${s.section} ${s.teach}`} data-tone="ink" aria-labelledby="about-teach">
         <header className={`${s.chapter} ${s.teachHead}`}>
           <div>
-            <p className={s.chapterPart}><span className={s.chapterN}>02</span>Teaching</p>
-            <h2 id="about-teach" className={s.statement}>I was the only female developer training on Digitalize for Jobs.</h2>
+            <p className={s.chapterPart}><span className={s.chapterN}>03</span>Teaching</p>
+            <h2 id="about-teach" className={s.statement}>I was the only female developer teaching on Digitalize for Jobs.</h2>
           </div>
-          <p className={s.teachText}>The programme was run by GIZ and the Ghana Enterprise Agency. I trained more than 100 women entrepreneurs across Ghana in websites, social media and the digital skills their businesses needed.</p>
+          <p className={s.teachText}>GIZ and the Ghana Enterprise Agency ran the programme. I trained more than 100 women who run businesses across Ghana, in websites, social media and other digital skills.</p>
         </header>
         <div className={s.d4j}>
           <figure className={s.d4jWide} data-clip="">
@@ -174,8 +254,8 @@ export default function AboutPage() {
       {/* ---------- How I work ---------- */}
       <section className={`${s.section} ${s.howSection}`} aria-labelledby="about-how">
         <header className={s.chapter}>
-          <p className={s.chapterPart}><span className={s.chapterN}>03</span>How I work</p>
-          <h2 id="about-how" className={s.statement}>Four things I do on every project.</h2>
+          <p className={s.chapterPart}><span className={s.chapterN}>04</span>How I work</p>
+          <h2 id="about-how" className={s.statement}>I do four things on every project.</h2>
         </header>
         <ol className={s.how}>
           {PRINCIPLES.map((p, i) => (
@@ -190,7 +270,7 @@ export default function AboutPage() {
 
       {/* ---------- The way on ---------- */}
       <nav className={s.next} aria-label="See the work">
-        <p className={s.kicker}>See what came of it</p>
+        <p className={s.kicker}>See the work</p>
         <Link href="/portfolio" className={s.nextName}>
           <span className={s.nowrap}>Portfolio<Arrow /></span>
         </Link>

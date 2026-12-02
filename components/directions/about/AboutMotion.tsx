@@ -8,9 +8,12 @@
 // - The shared reveals: the title's lines rise, images open from an inset clip.
 // - The teaching clip plays while it is on screen (never with reduced motion or Save-Data).
 // - The career (desktop with motion): the lanes stay beside the list, and the role at the middle of
-//   the screen lights its bar in signal, every role before it in ink, the ones still to come faint.
-//   A cursor on the year axis moves to where that role ended, and the role's name sits under it.
+//   the screen lights its bar in signal, the roles already read (above it, newer) in ink, the ones
+//   still to come (below it, older) faint. The list is newest first, so a cursor on the year axis
+//   steps back to where each role began, and the role's name sits under it.
 //   Everywhere else the lanes are drawn complete above the list.
+// - "See my work history" glides down to the career (jumps there with reduced motion), the same
+//   way the homepage's piece names scroll their track.
 
 import { useEffect } from 'react'
 import gsap from 'gsap'
@@ -92,6 +95,19 @@ export default function AboutMotion() {
 
     const stopVideos = playWhileSeen([...root.querySelectorAll<HTMLVideoElement>('video[data-auto]')], still)
 
+    const jumps = [...root.querySelectorAll<HTMLAnchorElement>('a[data-jump]')]
+    const jump = (e: MouseEvent) => {
+      const to = document.querySelector<HTMLElement>((e.currentTarget as HTMLAnchorElement).hash)
+      if (!to) return
+      e.preventDefault()
+      const top = to.getBoundingClientRect().top + window.scrollY - parseFloat(getComputedStyle(to).scrollMarginTop || '0')
+      window.scrollTo({ top, behavior: still ? 'auto' : 'smooth' })
+      // Keyboard and screen reader users carry on from the heading they were sent to
+      to.focus({ preventScroll: true })
+      history.replaceState(null, '', (e.currentTarget as HTMLAnchorElement).hash)
+    }
+    jumps.forEach((a) => a.addEventListener('click', jump))
+
     const career = root.querySelector<HTMLElement>('[data-career]')
     const chart = career?.querySelector<HTMLElement>('[data-chart]')
     const name = career?.querySelector<HTMLElement>('[data-now]')
@@ -144,6 +160,7 @@ export default function AboutMotion() {
       mq.removeEventListener('change', apply)
       stop()
       stopVideos()
+      jumps.forEach((a) => a.removeEventListener('click', jump))
     }
   }, [])
 
