@@ -55,7 +55,7 @@ const TRACKS: { lane: Layer; name: string; line: string; proof: [string, string]
       ['GHS 67,400', 'in payments for one training cohort, through five channels. Every payment matched the right customer. 70% came in outside business hours, and none were missed.'],
       ['GHS 2,500', 'from one email. Someone booked a strategy session straight from a follow-up sent after an event.'],
     ],
-    tools: 'Tools include Orella, a CRM I built, with Resend for email and the WhatsApp Cloud API for WhatsApp. I also use ActiveCampaign, Make.com and Paystack.',
+    tools: 'Tools include Orella, a CRM I built, with Resend for email and the WhatsApp Cloud API. I also use ActiveCampaign, Make.com and Paystack.',
     href: '/portfolio/gwen-addo',
     cta: 'See Gwen Addo’s customer journey',
   },
@@ -65,7 +65,7 @@ const TRACKS: { lane: Layer; name: string; line: string; proof: [string, string]
     line: 'I solve customers’ technical problems, onboard new customers and manage their accounts. At Zera, I’m the one every client comes to when something breaks.',
     proof: [
       ['90%', 'customer satisfaction across my accounts for 14 months, as Customer Success Manager at BLUETOWN'],
-      ['15%', 'fewer policy cancellations at miLife Insurance, because I reached out early to review policies with customers'],
+      ['15%', 'fewer policy cancellations at miLife Insurance, after I reached out early to review policies with customers'],
       ['98%', 'accuracy on claims, questions and withdrawals at miLife Insurance'],
     ],
     tools: 'Tools include Microsoft Dynamics, Business Central, ticketing systems, ProctorU, Meazure Learning, Google Workspace and Microsoft Office.',
