@@ -60,5 +60,5 @@ State on 2026-11-02: the recruiter-ready content pass, the move to Vercel and th
 - [x] PR #1 merged; Cloudflare records set (A 216.150.1.1 and 216.150.16.1, www CNAME to Vercel, DNS only); nameservers changed at Namecheap to elinore and sri; HTTPS live
 - [x] GTM version 3 "GA4 via GTM, portfolio move" published (version 2 is the rollback); the site loads GTM only, no direct gtag.js
 - [x] reCAPTCHA keys regenerated and set in Vercel; contact form tested end to end on the live domain
-- [x] Production console debug logs silenced, `en-GB` hreflang (404) removed, metadata forced into the head via `htmlLimitedBots`, "Learn More" link renamed (commit cc866b9)
+- [x] Production console debug logs silenced, `en-GB` hreflang (404) removed, metadata forced into the head via `htmlLimitedBots`, "Learn More" link renamed (commit 33a8f0d)
 - [x] 23 internal links and 40 local images checked on the live site, no broken ones
